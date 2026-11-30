@@ -1,5 +1,11 @@
 # @ankhorage/supabase
 
+## 0.6.2
+
+### Patch Changes
+
+- 1395b67: Consume the canonical Supabase Vault migration from `@ankhorage/secrets-supabase-vault`.
+
 ## 0.6.1
 
 ### Patch Changes
