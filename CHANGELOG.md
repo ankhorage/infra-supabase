@@ -1,5 +1,11 @@
 # @ankhorage/supabase
 
+## 0.6.3
+
+### Patch Changes
+
+- 9f92410: Consume the separated Supabase Vault secrets adapter release.
+
 ## 0.6.2
 
 ### Patch Changes
