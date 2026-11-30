@@ -57,7 +57,7 @@
   },
   "dependencies": {
     "@ankhorage/contracts": "^26.13.0",
-    "@ankhorage/secrets-supabase-vault": "^1.1.2"
+    "@ankhorage/secrets-supabase-vault": "^2.0.0"
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.9.10",
