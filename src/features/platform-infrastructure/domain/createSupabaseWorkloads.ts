@@ -4,7 +4,7 @@ import type {
   InfraWorkloadSpec,
   InfraWorkloadValue,
 } from '@ankhorage/contracts/infra';
-import { SUPABASE_VAULT_MIGRATION_SQL } from '@ankhorage/supabase-vault/migrations';
+import { SUPABASE_VAULT_MIGRATION_SQL } from '@ankhorage/secrets-supabase-vault/migrations';
 
 import {
   SUPABASE_DATABASE_JWT_SQL,
