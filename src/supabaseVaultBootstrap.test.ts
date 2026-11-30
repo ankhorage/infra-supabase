@@ -1,5 +1,5 @@
 import type { InfraExecutionContext, InfraResult } from '@ankhorage/contracts/infra';
-import { SUPABASE_VAULT_MIGRATION_SQL } from '@ankhorage/supabase-vault/migrations';
+import { SUPABASE_VAULT_MIGRATION_SQL } from '@ankhorage/secrets-supabase-vault/migrations';
 import { expect, it } from 'bun:test';
 
 import { createInfraAdapter } from './index.js';
