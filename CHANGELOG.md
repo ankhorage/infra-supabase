@@ -1,5 +1,11 @@
 # @ankhorage/supabase
 
+## 0.6.4
+
+### Patch Changes
+
+- fd6a483: update packages
+
 ## 0.6.3
 
 ### Patch Changes
