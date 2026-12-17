@@ -10,8 +10,8 @@ import type {
  * Resolve the mail transport that applies to the authored sign-up policy.
  *
  * Only `requireVerification` needs delivery; `autoSignIn` stays independent of any transport.
- * SMTP encryption follows GoTrue's port-selected transport semantics, while credentials remain
- * opaque references at the runtime boundary.
+ * Capture is local-only. SMTP encryption follows GoTrue's port-selected transport semantics, while
+ * credentials remain opaque references at the runtime boundary.
  */
 export function resolveSupabaseMailTransport(
   context: InfraExecutionContext,
@@ -25,7 +25,14 @@ export function resolveSupabaseMailTransport(
       'Supabase sign-up policy requireVerification requires an explicit mail transport.',
     );
   }
-  if (mail.transport === 'capture') return ok(mail);
+  if (mail.transport === 'capture') {
+    return context.environment === 'local'
+      ? ok(mail)
+      : failure(
+          'supabase-mail-capture-local-only',
+          'Supabase mail capture is available only in the local environment; configure SMTP instead.',
+        );
+  }
   const invalid = findInvalidSmtp(context, mail);
   return invalid === undefined ? ok(mail) : failure('supabase-mail-smtp-invalid', invalid);
 }

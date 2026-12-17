@@ -103,14 +103,21 @@ it('requires an explicit transport for requireVerification', async () => {
   expect(planned.ok).toBe(false);
 });
 
-it('accepts capture in any environment and rejects malformed, foreign or mismatched SMTP', () => {
+it('allows capture only in the local environment', async () => {
+  const local = createContext('local', 'requireVerification', { transport: 'capture' });
+  expect(resolveSupabaseMailTransport(local).ok).toBe(true);
+  for (const environment of ['production', 'preview'] as const) {
+    const context = createContext(environment, 'requireVerification', { transport: 'capture' });
+    const resolved = resolveSupabaseMailTransport(context);
+    expect(resolved.ok).toBe(false);
+    expect(resolved.diagnostics[0]?.code).toBe('supabase-mail-capture-local-only');
+    expect((await createInfraAdapter().desiredWorkloadsAsync(context)).ok).toBe(false);
+    expect((await createInfraAdapter().validateAsync(context)).ok).toBe(false);
+  }
+});
+
+it('rejects malformed, foreign or mismatched SMTP and accepts valid SMTP', () => {
   const prod = createContext('production', 'requireVerification');
-  expect(
-    resolveSupabaseMailTransport({
-      ...prod,
-      desired: { ...prod.desired, mail: { transport: 'capture' } },
-    }).ok,
-  ).toBe(true);
   const invalid = [
     { ...smtp, host: ' ' },
     { ...smtp, port: 0 },
@@ -132,7 +139,7 @@ it('accepts capture in any environment and rejects malformed, foreign or mismatc
 
 /*** Create one workload-generation context for the given environment and sign-up policy. */
 function createContext(
-  environment: 'local' | 'production',
+  environment: 'local' | 'production' | 'preview',
   signUpPolicy?: 'autoSignIn' | 'requireVerification',
   mail?: InfraEnvironmentSpec['mail'],
 ): InfraExecutionContext {
