@@ -24,11 +24,13 @@ export interface SupabaseAdapterOptions {
 export interface SupabaseBootstrapCredentials {
   readonly postgresPassword: string;
   readonly jwtSecret: string;
+  readonly postgrestJwtVerificationKeys: string;
   readonly anonKey: string;
   readonly serviceRoleKey: string;
   readonly realtimeSecretKeyBase: string;
   readonly realtimeDatabaseEncryptionKey: string;
   readonly pgMetaCryptoKey: string;
+  readonly operationJwtVerifierJwk?: string;
 }
 
 export interface SupabaseDesiredState {

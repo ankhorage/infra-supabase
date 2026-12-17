@@ -9,5 +9,5 @@ export async function resolveSupabaseBootstrapCredentialsAsync(
   context: InfraExecutionContext,
 ): Promise<InfraResult<SupabaseBootstrapCredentials>> {
   const resolved = await context.credentials.resolveAsync(SUPABASE_BOOTSTRAP_CREDENTIAL);
-  return resolved.ok ? validateSupabaseBootstrapCredentials(resolved.value) : resolved;
+  return resolved.ok ? validateSupabaseBootstrapCredentials(resolved.value, true) : resolved;
 }

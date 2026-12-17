@@ -83,15 +83,7 @@ function createContext(environment: 'local' | 'production'): InfraExecutionConte
       resolveAsync: () =>
         Promise.resolve({
           ok: true,
-          value: {
-            postgresPassword: 'postgres-password',
-            jwtSecret: 'jwt-secret-that-is-at-least-thirty-two-characters',
-            anonKey: 'anon-client-key',
-            serviceRoleKey: 'service-role-key',
-            realtimeSecretKeyBase: 'r'.repeat(64),
-            realtimeDatabaseEncryptionKey: '0123456789abcdef',
-            pgMetaCryptoKey: 'meta-crypto-key-that-is-at-least-32-characters',
-          },
+          value: createCredentials(),
           diagnostics: [],
         }),
       persistAsync: () =>
@@ -100,6 +92,23 @@ function createContext(environment: 'local' | 'production'): InfraExecutionConte
     secrets: {
       resolveAsync: () => Promise.resolve({ ok: true, value: '', diagnostics: [] }),
     },
+  };
+}
+
+/*** Create one complete credential bundle for endpoint selection tests. */
+function createCredentials(): Readonly<Record<string, string>> {
+  const jwtSecret = 'jwt-secret-that-is-at-least-thirty-two-characters';
+  return {
+    postgresPassword: 'postgres-password',
+    jwtSecret,
+    postgrestJwtVerificationKeys: JSON.stringify({
+      keys: [{ alg: 'HS256', k: Buffer.from(jwtSecret, 'utf8').toString('base64url'), kty: 'oct' }],
+    }),
+    anonKey: 'anon-client-key',
+    serviceRoleKey: 'service-role-key',
+    realtimeSecretKeyBase: 'r'.repeat(64),
+    realtimeDatabaseEncryptionKey: '0123456789abcdef',
+    pgMetaCryptoKey: 'meta-crypto-key-that-is-at-least-32-characters',
   };
 }
 

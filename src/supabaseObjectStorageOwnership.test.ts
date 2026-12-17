@@ -109,11 +109,20 @@ function successCredentials() {
   return success({
     postgresPassword: 'postgres-password',
     jwtSecret: 'jwt-secret-that-is-at-least-thirty-two-characters',
+    postgrestJwtVerificationKeys: createPostgrestJwtVerificationKeys(),
     anonKey: 'anon-client-key',
     serviceRoleKey: 'service-role-key',
     realtimeSecretKeyBase: 'r'.repeat(64),
     realtimeDatabaseEncryptionKey: '0123456789abcdef',
     pgMetaCryptoKey: 'meta-crypto-key-that-is-at-least-32-characters',
+  });
+}
+
+/*** Create the legacy HMAC verifier set used by PostgREST in ownership tests. */
+function createPostgrestJwtVerificationKeys(): string {
+  const jwtSecret = 'jwt-secret-that-is-at-least-thirty-two-characters';
+  return JSON.stringify({
+    keys: [{ alg: 'HS256', k: Buffer.from(jwtSecret, 'utf8').toString('base64url'), kty: 'oct' }],
   });
 }
 
