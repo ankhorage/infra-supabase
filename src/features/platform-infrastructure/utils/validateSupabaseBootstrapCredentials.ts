@@ -4,12 +4,27 @@ import type { InfraResult } from '@ankhorage/contracts/infra';
 
 import type { SupabaseBootstrapCredentials } from '../../../types/supabase.js';
 
+type UnpreparedSupabaseBootstrapCredentials = Omit<
+  SupabaseBootstrapCredentials,
+  'postgrestJwtVerificationKeys'
+> & {
+  readonly postgrestJwtVerificationKeys?: string;
+};
+
 /*** Validate the provider-owned Supabase bootstrap bundle without exposing privileged values. */
 export function validateSupabaseBootstrapCredentials(
   values: Readonly<Record<string, string>>,
+  requirePreparedVerifier: true,
+): InfraResult<SupabaseBootstrapCredentials>;
+export function validateSupabaseBootstrapCredentials(
+  values: Readonly<Record<string, string>>,
+  requirePreparedVerifier?: false,
+): InfraResult<UnpreparedSupabaseBootstrapCredentials>;
+export function validateSupabaseBootstrapCredentials(
+  values: Readonly<Record<string, string>>,
   requirePreparedVerifier = false,
-): InfraResult<SupabaseBootstrapCredentials> {
-  const credentials = readCredentials(values);
+): InfraResult<UnpreparedSupabaseBootstrapCredentials> {
+  const credentials = readCredentials(values, requirePreparedVerifier);
   if (!credentials.ok) return credentials;
   if (credentials.value.jwtSecret.length < 32) return weakCredential('jwtSecret', 32);
   if (credentials.value.realtimeSecretKeyBase.length < 64) {
@@ -38,7 +53,8 @@ export function validateSupabaseBootstrapCredentials(
 /*** Read every required field without using dynamic access to privileged values. */
 function readCredentials(
   values: Readonly<Record<string, string>>,
-): InfraResult<SupabaseBootstrapCredentials> {
+  requirePreparedVerifier: boolean,
+): InfraResult<UnpreparedSupabaseBootstrapCredentials> {
   const {
     postgresPassword,
     jwtSecret,
@@ -52,7 +68,9 @@ function readCredentials(
   } = values;
   if (!postgresPassword) return missingCredential('postgresPassword');
   if (!jwtSecret) return missingCredential('jwtSecret');
-  if (!postgrestJwtVerificationKeys) return missingCredential('postgrestJwtVerificationKeys');
+  if (requirePreparedVerifier && !postgrestJwtVerificationKeys) {
+    return missingCredential('postgrestJwtVerificationKeys');
+  }
   if (!anonKey) return missingCredential('anonKey');
   if (!serviceRoleKey) return missingCredential('serviceRoleKey');
   if (!realtimeSecretKeyBase) return missingCredential('realtimeSecretKeyBase');
@@ -65,7 +83,7 @@ function readCredentials(
     value: {
       postgresPassword,
       jwtSecret,
-      postgrestJwtVerificationKeys,
+      ...(postgrestJwtVerificationKeys === undefined ? {} : { postgrestJwtVerificationKeys }),
       anonKey,
       serviceRoleKey,
       realtimeSecretKeyBase,
@@ -79,27 +97,48 @@ function readCredentials(
 
 /*** Verify that PostgREST retains the exact internal HMAC verifier while accepting only a public optional signer key. */
 function isPostgrestJwkSet(
-  value: string,
+  value: string | undefined,
   jwtSecret: string,
   operationJwtVerifierJwk: string | undefined,
   requirePreparedVerifier: boolean,
 ): boolean {
+  if (value === undefined) return !requirePreparedVerifier;
+  const keys = readPostgrestJwkSet(value);
+  if (keys === undefined) return false;
+  const [legacyKey, operationKey] = keys;
+  if (legacyKey === undefined || !isLegacyPostgrestKey(legacyKey, jwtSecret)) return false;
+  if (operationJwtVerifierJwk === undefined) return operationKey === undefined;
+  if (operationKey === undefined) return !requirePreparedVerifier;
+  return isExpectedOperationKey(operationKey, operationJwtVerifierJwk);
+}
+
+/*** Parse the one- or two-key verifier set shape accepted by PostgREST. */
+function readPostgrestJwkSet(
+  value: string,
+): readonly Readonly<Record<string, unknown>>[] | undefined {
   try {
     const parsed: unknown = JSON.parse(value);
-    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return undefined;
     const { keys } = parsed as Readonly<Record<string, unknown>>;
     if (!Array.isArray(keys) || keys.length < 1 || keys.length > 2 || !keys.every(isRecord)) {
-      return false;
+      return undefined;
     }
-    const [legacyKey, operationKey] = keys;
-    if (!isRecord(legacyKey) || legacyKey.kty !== 'oct' || legacyKey.alg !== 'HS256') return false;
-    if (legacyKey.k !== Buffer.from(jwtSecret, 'utf8').toString('base64url')) return false;
-    if (operationJwtVerifierJwk === undefined) return operationKey === undefined;
-    if (operationKey === undefined) return !requirePreparedVerifier;
-    return isExpectedOperationKey(operationKey, operationJwtVerifierJwk);
+    return keys;
   } catch {
-    return false;
+    return undefined;
   }
+}
+
+/*** Match PostgREST's legacy HMAC verifier to the bootstrap JWT secret. */
+function isLegacyPostgrestKey(
+  value: Readonly<Record<string, unknown>>,
+  jwtSecret: string,
+): boolean {
+  return (
+    value.kty === 'oct' &&
+    value.alg === 'HS256' &&
+    value.k === Buffer.from(jwtSecret, 'utf8').toString('base64url')
+  );
 }
 
 /*** Match the configured public verifier with the JWK embedded in PostgREST's verifier set. */
