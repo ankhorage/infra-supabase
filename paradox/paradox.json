@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.5",
+      "value": "v0.7.0",
       "color": "cb3837"
     },
     {
@@ -178,6 +178,7 @@
         "src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts",
         "src/features/platform-infrastructure/constants/supabase.ts",
         "src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts",
+        "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
         "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
       ],
       "exports": [
@@ -206,6 +207,7 @@
         "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts",
         "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
         "src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts",
+        "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
         "src/types/supabase.ts"
       ],
       "exports": [
@@ -241,14 +243,17 @@
         "SUPABASE_BOOTSTRAP_CREDENTIAL",
         "SUPABASE_ENVOY_CONFIG",
         "SUPABASE_ENVOY_CONFIG_WITHOUT_STORAGE",
-        "SUPABASE_IMAGES"
+        "SUPABASE_IMAGES",
+        "SUPABASE_MAIL_CAPTURE_PORTS",
+        "SUPABASE_MAIL_WORKLOAD_ID"
       ]
     },
     {
       "path": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/platform-infrastructure/constants/supabase.ts"
+        "src/features/platform-infrastructure/constants/supabase.ts",
+        "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts"
       ],
       "exports": [
         "createSupabaseAuthWorkload"
@@ -298,6 +303,26 @@
       ]
     },
     {
+      "path": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/platform-infrastructure/constants/supabase.ts"
+      ],
+      "exports": [
+        "createSupabaseMailEnvironment"
+      ]
+    },
+    {
+      "path": "src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/platform-infrastructure/constants/supabase.ts"
+      ],
+      "exports": [
+        "createSupabaseMailWorkload"
+      ]
+    },
+    {
       "path": "src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -338,6 +363,7 @@
         "src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts",
         "src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts",
         "src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts",
+        "src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts",
         "src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts",
         "src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts"
       ],
@@ -353,6 +379,14 @@
       ],
       "exports": [
         "resolveSupabaseDesiredState"
+      ]
+    },
+    {
+      "path": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveSupabaseMailTransport"
       ]
     },
     {
@@ -432,6 +466,15 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/supabaseMailTransport.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
+        "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts"
       ],
       "exports": []
     },
@@ -574,7 +617,7 @@
       "modulePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -995,7 +1038,7 @@
       "description": "Validate Supabase selection and credentials without mutating provisionable local bootstrap state.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       }
     },
@@ -1049,16 +1092,16 @@
       "description": "Create the canonical runtime-neutral Supabase platform adapter.\n\nThe provider contributes portable workloads and reconciles Supabase-owned API resources after\nthe selected runtime is ready. Resolved bootstrap secrets never cross the execution boundary.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
     {
       "name": "createSupabaseAuthWorkload",
-      "description": "Create the GoTrue authentication workload from the external Auth URL and authored sign-up policy.",
+      "description": "Create the GoTrue authentication workload from the external Auth URL, sign-up policy and selected mail transport.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts",
-        "line": 11,
+        "line": 17,
         "column": 1
       }
     },
@@ -1067,7 +1110,7 @@
       "description": "Create one literal authentication workload value.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts",
-        "line": 49,
+        "line": 60,
         "column": 1
       }
     },
@@ -1076,7 +1119,7 @@
       "description": "Create one execution-only Supabase bootstrap credential reference.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts",
-        "line": 54,
+        "line": 65,
         "column": 1
       }
     },
@@ -1085,7 +1128,7 @@
       "description": "Create one password-bearing Postgres URL materialized only by the selected runtime.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts",
-        "line": 59,
+        "line": 70,
         "column": 1
       }
     },
@@ -1158,6 +1201,42 @@
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts",
         "line": 131,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSupabaseMailEnvironment",
+      "description": "Project the selected mail transport into the GoTrue SMTP environment; secrets stay references.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "literal",
+      "description": "Create one literal mail environment value.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "credentialValue",
+      "description": "Keep mail credentials as execution-bound references in the workload graph.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSupabaseMailWorkload",
+      "description": "Create the local-only mail-capture workload whose web inbox exposes verification messages for inspection.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts",
+        "line": 10,
         "column": 1
       }
     },
@@ -1301,7 +1380,7 @@
       "description": "Project the selected Supabase platform into one ordered runtime-neutral workload graph.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 31,
+        "line": 33,
         "column": 1
       }
     },
@@ -1310,7 +1389,7 @@
       "description": "Create persistent Postgres 17 data and custom configuration for safe runtime recreation.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 62,
+        "line": 66,
         "column": 1
       }
     },
@@ -1319,7 +1398,7 @@
       "description": "Compose database bootstrap SQL, including selected provider-owned migrations.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 92,
+        "line": 96,
         "column": 1
       }
     },
@@ -1328,7 +1407,7 @@
       "description": "Keep the database alive while a configured first-boot restore waits for off-host backup data.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 117,
+        "line": 121,
         "column": 1
       }
     },
@@ -1337,7 +1416,7 @@
       "description": "Create the PostgREST Data API workload.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 128,
+        "line": 132,
         "column": 1
       }
     },
@@ -1346,7 +1425,7 @@
       "description": "Create the Realtime workload without runtime-specific networking assumptions.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 155,
+        "line": 159,
         "column": 1
       }
     },
@@ -1355,7 +1434,7 @@
       "description": "Create the current Envoy gateway with portable service-DNS routes.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 199,
+        "line": 203,
         "column": 1
       }
     },
@@ -1364,7 +1443,7 @@
       "description": "Decide whether the selected Supabase database tier requires production persistence policy.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 242,
+        "line": 246,
         "column": 1
       }
     },
@@ -1373,7 +1452,7 @@
       "description": "Resolve an exact plain-HTTP listener only for the local runtime boundary.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 249,
+        "line": 253,
         "column": 1
       }
     },
@@ -1382,7 +1461,7 @@
       "description": "Create one literal workload value.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 264,
+        "line": 268,
         "column": 1
       }
     },
@@ -1391,7 +1470,7 @@
       "description": "Create one execution-only control-plane credential field reference.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 269,
+        "line": 273,
         "column": 1
       }
     },
@@ -1400,7 +1479,7 @@
       "description": "Create one password-bearing Postgres URL materialized only by the selected runtime.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 274,
+        "line": 278,
         "column": 1
       }
     },
@@ -1482,6 +1561,60 @@
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts",
         "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSupabaseMailTransport",
+      "description": "Resolve the mail transport that applies to the authored sign-up policy.\n\nOnly `requireVerification` needs delivery; `autoSignIn` stays independent of any transport.\nCapture is local-only. SMTP encryption follows GoTrue's port-selected transport semantics, while\ncredentials remain opaque references at the runtime boundary.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "findInvalidSmtp",
+      "description": "Find the first SMTP configuration problem without echoing configured values.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "isScopedSecret",
+      "description": "Check that a secret reference belongs to the current project and environment.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "isValidCredentialReference",
+      "description": "Check a mail credential reference without resolving or serializing its secret material.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "ok",
+      "description": "Create one successful mail-transport resolution.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": "Create one sanitized mail-transport failure.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "line": 91,
         "column": 1
       }
     },
@@ -1927,6 +2060,33 @@
       }
     },
     {
+      "name": "secret",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/supabaseMailTransport.test.ts",
+        "line": 13,
+        "column": 7
+      }
+    },
+    {
+      "name": "createContext",
+      "description": "Create one workload-generation context for the given environment and sign-up policy.",
+      "sourceLocation": {
+        "filePath": "src/supabaseMailTransport.test.ts",
+        "line": 141,
+        "column": 1
+      }
+    },
+    {
+      "name": "success",
+      "description": "Create one successful Infra result for fixture ports.",
+      "sourceLocation": {
+        "filePath": "src/supabaseMailTransport.test.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
       "name": "createContext",
       "description": null,
       "sourceLocation": {
@@ -2264,6 +2424,16 @@
         "sourcePath": "src/supabaseLifecycle.test.ts"
       },
       {
+        "fromPath": "src/supabaseMailTransport.test.ts",
+        "toPath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromPath": "src/supabaseMailTransport.test.ts",
+        "toPath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
         "fromPath": "src/supabaseMetaHealth.test.ts",
         "toPath": "src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts",
         "sourcePath": "src/supabaseMetaHealth.test.ts"
@@ -2374,8 +2544,18 @@
         "sourcePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts"
       },
       {
+        "fromPath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
+        "toPath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "sourcePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts"
+      },
+      {
         "fromPath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts",
         "toPath": "src/features/platform-infrastructure/constants/supabase.ts",
+        "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts"
+      },
+      {
+        "fromPath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts",
+        "toPath": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts",
         "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts"
       },
       {
@@ -2417,6 +2597,16 @@
         "fromPath": "src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts",
         "toPath": "src/features/platform-infrastructure/domain/createSupabaseS3Values.ts",
         "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts"
+      },
+      {
+        "fromPath": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts",
+        "toPath": "src/features/platform-infrastructure/constants/supabase.ts",
+        "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts"
+      },
+      {
+        "fromPath": "src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts",
+        "toPath": "src/features/platform-infrastructure/constants/supabase.ts",
+        "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts"
       },
       {
         "fromPath": "src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts",
@@ -2471,6 +2661,11 @@
       {
         "fromPath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
         "toPath": "src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts",
+        "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts"
+      },
+      {
+        "fromPath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
+        "toPath": "src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts",
         "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts"
       },
       {
@@ -2606,6 +2801,11 @@
       {
         "fromPath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts",
         "toPath": "src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts"
+      },
+      {
+        "fromPath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts",
+        "toPath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
         "sourcePath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts"
       },
       {
@@ -3032,6 +3232,60 @@
         "toSymbol": "createPostgrestJwtVerificationKeys",
         "callExpression": "createPostgrestJwtVerificationKeys",
         "sourcePath": "src/supabaseLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseMailTransport.test.ts",
+        "toSymbol": "secret",
+        "callExpression": "secret",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseMailTransport.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseMailTransport.test.ts",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseMailTransport.test.ts",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseMailTransport.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseMailTransport.test.ts",
+        "toSymbol": "resolveSupabaseMailTransport",
+        "callExpression": "resolveSupabaseMailTransport",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromSymbol": "findAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromSymbol": "resolveAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
+      },
+      {
+        "fromSymbol": "persistAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseMailTransport.test.ts"
       },
       {
         "fromSymbol": "src/supabaseMetaHealth.test.ts",
@@ -3521,6 +3775,12 @@
       },
       {
         "fromSymbol": "desiredWorkloadsAsync",
+        "toSymbol": "resolveSupabaseMailTransport",
+        "callExpression": "resolveSupabaseMailTransport",
+        "sourcePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "desiredWorkloadsAsync",
         "toSymbol": "createSupabaseWorkloads",
         "callExpression": "createSupabaseWorkloads",
         "sourcePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts"
@@ -3559,6 +3819,12 @@
         "fromSymbol": "createSupabaseAuthWorkload",
         "toSymbol": "credential",
         "callExpression": "credential",
+        "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseAuthWorkload",
+        "toSymbol": "createSupabaseMailEnvironment",
+        "callExpression": "createSupabaseMailEnvironment",
         "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts"
       },
       {
@@ -3614,6 +3880,18 @@
         "toSymbol": "createSupabaseS3Values",
         "callExpression": "createSupabaseS3Values",
         "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseMailEnvironment",
+        "toSymbol": "literal",
+        "callExpression": "literal",
+        "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseMailEnvironment",
+        "toSymbol": "credentialValue",
+        "callExpression": "credentialValue",
+        "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts"
       },
       {
         "fromSymbol": "createSupabaseOperationalWorkloads",
@@ -3739,6 +4017,12 @@
         "fromSymbol": "createSupabaseWorkloads",
         "toSymbol": "createSupabaseAuthWorkload",
         "callExpression": "createSupabaseAuthWorkload",
+        "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseWorkloads",
+        "toSymbol": "createSupabaseMailWorkload",
+        "callExpression": "createSupabaseMailWorkload",
         "sourcePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts"
       },
       {
@@ -3926,6 +4210,36 @@
         "toSymbol": "failure",
         "callExpression": "failure",
         "sourcePath": "src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts"
+      },
+      {
+        "fromSymbol": "resolveSupabaseMailTransport",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveSupabaseMailTransport",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveSupabaseMailTransport",
+        "toSymbol": "findInvalidSmtp",
+        "callExpression": "findInvalidSmtp",
+        "sourcePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts"
+      },
+      {
+        "fromSymbol": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts",
+        "toSymbol": "isValidCredentialReference",
+        "callExpression": "isValidCredentialReference",
+        "sourcePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts"
+      },
+      {
+        "fromSymbol": "isValidCredentialReference",
+        "toSymbol": "isScopedSecret",
+        "callExpression": "isScopedSecret",
+        "sourcePath": "src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts"
       },
       {
         "fromSymbol": "src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts",
@@ -4411,6 +4725,12 @@
         "fromSymbol": "validateSupabaseAsync",
         "toSymbol": "resolveSupabaseDesiredState",
         "callExpression": "resolveSupabaseDesiredState",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts"
+      },
+      {
+        "fromSymbol": "validateSupabaseAsync",
+        "toSymbol": "resolveSupabaseMailTransport",
+        "callExpression": "resolveSupabaseMailTransport",
         "sourcePath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts"
       },
       {

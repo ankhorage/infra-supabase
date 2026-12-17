@@ -202,6 +202,16 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts">
+      src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts
+      <small>3 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts">
+      src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts">
       src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts
       <small>6 functions</small>
@@ -225,6 +235,11 @@
     <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts">
       src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts
       <small>9 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts">
+      src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts
+      <small>6 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts">
@@ -260,6 +275,11 @@
     <button class="nav-button" type="button" data-target="src/supabaseLifecycle.test.ts">
       src/supabaseLifecycle.test.ts
       <small>7 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/supabaseMailTransport.test.ts">
+      src/supabaseMailTransport.test.ts
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseMetaHealth.test.ts">
@@ -323,7 +343,7 @@
       <div class="summary">
         <div><strong>6</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>45</strong><span class="muted">modules</span></div>
+        <div><strong>49</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -379,20 +399,20 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/supabase.ts</code>, <code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts</code>, <code>src/types/supabase.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveSupabaseBootstrapCredentialsAsync</code></p>
-  </article><article class="item" data-search="src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts src/features/platform-infrastructure/constants/supabase.ts src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts validateSupabaseAsync">
+  </article><article class="item" data-search="src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts src/features/platform-infrastructure/constants/supabase.ts src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts validateSupabaseAsync">
     <h3>src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts</code>, <code>src/features/platform-infrastructure/constants/supabase.ts</code>, <code>src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts</code>, <code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts</code>, <code>src/features/platform-infrastructure/constants/supabase.ts</code>, <code>src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts</code>, <code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts</code>, <code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts</code></p>
     <p><strong>Exports:</strong> <code>validateSupabaseAsync</code></p>
   </article><article class="item" data-search="src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts validateSupabasePersistenceCredentialsAsync">
     <h3>src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>validateSupabasePersistenceCredentialsAsync</code></p>
-  </article><article class="item" data-search="src/features/platform-infrastructure/composition/createInfraAdapter.ts src/constants/infra.ts src/features/platform-infrastructure/adapters/outbound/createFetchSupabaseControlPlane.ts src/features/platform-infrastructure/application/use-cases/destroySupabaseAsync.ts src/features/platform-infrastructure/application/use-cases/getSupabaseStatusAsync.ts src/features/platform-infrastructure/application/use-cases/planSupabase.ts src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts src/features/platform-infrastructure/application/use-cases/reconcileSupabaseAsync.ts src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts src/types/supabase.ts createInfraAdapter">
+  </article><article class="item" data-search="src/features/platform-infrastructure/composition/createInfraAdapter.ts src/constants/infra.ts src/features/platform-infrastructure/adapters/outbound/createFetchSupabaseControlPlane.ts src/features/platform-infrastructure/application/use-cases/destroySupabaseAsync.ts src/features/platform-infrastructure/application/use-cases/getSupabaseStatusAsync.ts src/features/platform-infrastructure/application/use-cases/planSupabase.ts src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts src/features/platform-infrastructure/application/use-cases/reconcileSupabaseAsync.ts src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts src/types/supabase.ts createInfraAdapter">
     <h3>src/features/platform-infrastructure/composition/createInfraAdapter.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/constants/infra.ts</code>, <code>src/features/platform-infrastructure/adapters/outbound/createFetchSupabaseControlPlane.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/destroySupabaseAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/getSupabaseStatusAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/planSupabase.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/reconcileSupabaseAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts</code>, <code>src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts</code>, <code>src/types/supabase.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/constants/infra.ts</code>, <code>src/features/platform-infrastructure/adapters/outbound/createFetchSupabaseControlPlane.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/destroySupabaseAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/getSupabaseStatusAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/planSupabase.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/reconcileSupabaseAsync.ts</code>, <code>src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts</code>, <code>src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts</code>, <code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts</code>, <code>src/types/supabase.ts</code></p>
     <p><strong>Exports:</strong> <code>createInfraAdapter</code></p>
   </article><article class="item" data-search="src/features/platform-infrastructure/constants/databaseBootstrap.ts SUPABASE_DATABASE_JWT_SQL SUPABASE_DATABASE_REALTIME_SQL SUPABASE_DATABASE_ROLES_SQL SUPABASE_DATABASE_WEBHOOKS_SQL">
     <h3>src/features/platform-infrastructure/constants/databaseBootstrap.ts</h3>
@@ -404,15 +424,15 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>SUPABASE_DATA_RESTORE_WORKLOAD_ID</code>, <code>SUPABASE_RECOVERY_SCHEMA</code>, <code>SUPABASE_RECOVERY_STATE_TABLE</code></p>
-  </article><article class="item" data-search="src/features/platform-infrastructure/constants/supabase.ts SUPABASE_BOOTSTRAP_CREDENTIAL SUPABASE_ENVOY_CONFIG SUPABASE_ENVOY_CONFIG_WITHOUT_STORAGE SUPABASE_IMAGES">
+  </article><article class="item" data-search="src/features/platform-infrastructure/constants/supabase.ts SUPABASE_BOOTSTRAP_CREDENTIAL SUPABASE_ENVOY_CONFIG SUPABASE_ENVOY_CONFIG_WITHOUT_STORAGE SUPABASE_IMAGES SUPABASE_MAIL_CAPTURE_PORTS SUPABASE_MAIL_WORKLOAD_ID">
     <h3>src/features/platform-infrastructure/constants/supabase.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>SUPABASE_BOOTSTRAP_CREDENTIAL</code>, <code>SUPABASE_ENVOY_CONFIG</code>, <code>SUPABASE_ENVOY_CONFIG_WITHOUT_STORAGE</code>, <code>SUPABASE_IMAGES</code></p>
-  </article><article class="item" data-search="src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts src/features/platform-infrastructure/constants/supabase.ts createSupabaseAuthWorkload">
+    <p><strong>Exports:</strong> <code>SUPABASE_BOOTSTRAP_CREDENTIAL</code>, <code>SUPABASE_ENVOY_CONFIG</code>, <code>SUPABASE_ENVOY_CONFIG_WITHOUT_STORAGE</code>, <code>SUPABASE_IMAGES</code>, <code>SUPABASE_MAIL_CAPTURE_PORTS</code>, <code>SUPABASE_MAIL_WORKLOAD_ID</code></p>
+  </article><article class="item" data-search="src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts src/features/platform-infrastructure/constants/supabase.ts src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts createSupabaseAuthWorkload">
     <h3>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/supabase.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/supabase.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts</code></p>
     <p><strong>Exports:</strong> <code>createSupabaseAuthWorkload</code></p>
   </article><article class="item" data-search="src/features/platform-infrastructure/domain/createSupabaseDatabaseBackupWorkload.ts src/features/platform-infrastructure/constants/recovery.ts src/features/platform-infrastructure/constants/supabase.ts src/features/platform-infrastructure/domain/createSupabaseS3Values.ts createSupabaseDatabaseBackupWorkload">
     <h3>src/features/platform-infrastructure/domain/createSupabaseDatabaseBackupWorkload.ts</h3>
@@ -434,6 +454,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/recovery.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseS3Values.ts</code></p>
     <p><strong>Exports:</strong> <code>createSupabaseDatabaseRestore</code></p>
+  </article><article class="item" data-search="src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts src/features/platform-infrastructure/constants/supabase.ts createSupabaseMailEnvironment">
+    <h3>src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/supabase.ts</code></p>
+    <p><strong>Exports:</strong> <code>createSupabaseMailEnvironment</code></p>
+  </article><article class="item" data-search="src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts src/features/platform-infrastructure/constants/supabase.ts createSupabaseMailWorkload">
+    <h3>src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/supabase.ts</code></p>
+    <p><strong>Exports:</strong> <code>createSupabaseMailWorkload</code></p>
   </article><article class="item" data-search="src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts src/features/platform-infrastructure/constants/supabase.ts createSupabaseOperationalWorkloads">
     <h3>src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts</h3>
     <p class="muted">Referenced module</p>
@@ -449,16 +479,21 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/supabase.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseS3Values.ts</code></p>
     <p><strong>Exports:</strong> <code>createSupabaseStorageWorkload</code></p>
-  </article><article class="item" data-search="src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts src/features/platform-infrastructure/constants/databaseBootstrap.ts src/features/platform-infrastructure/constants/recovery.ts src/features/platform-infrastructure/constants/supabase.ts src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts src/features/platform-infrastructure/domain/createSupabaseDatabaseBackupWorkload.ts src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts createSupabaseWorkloads">
+  </article><article class="item" data-search="src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts src/features/platform-infrastructure/constants/databaseBootstrap.ts src/features/platform-infrastructure/constants/recovery.ts src/features/platform-infrastructure/constants/supabase.ts src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts src/features/platform-infrastructure/domain/createSupabaseDatabaseBackupWorkload.ts src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts createSupabaseWorkloads">
     <h3>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/databaseBootstrap.ts</code>, <code>src/features/platform-infrastructure/constants/recovery.ts</code>, <code>src/features/platform-infrastructure/constants/supabase.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseDatabaseBackupWorkload.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/constants/databaseBootstrap.ts</code>, <code>src/features/platform-infrastructure/constants/recovery.ts</code>, <code>src/features/platform-infrastructure/constants/supabase.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseDatabaseBackupWorkload.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts</code>, <code>src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts</code></p>
     <p><strong>Exports:</strong> <code>createSupabaseWorkloads</code></p>
   </article><article class="item" data-search="src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts src/types/supabase.ts resolveSupabaseDesiredState">
     <h3>src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/supabase.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveSupabaseDesiredState</code></p>
+  </article><article class="item" data-search="src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts resolveSupabaseMailTransport">
+    <h3>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>resolveSupabaseMailTransport</code></p>
   </article><article class="item" data-search="src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts resolveSupabaseControlPlaneUrl">
     <h3>src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts</h3>
     <p class="muted">Referenced module</p>
@@ -503,6 +538,11 @@
     <h3>src/supabaseLifecycle.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/supabaseMailTransport.test.ts src/features/platform-infrastructure/composition/createInfraAdapter.ts src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts">
+    <h3>src/supabaseMailTransport.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/composition/createInfraAdapter.ts</code>, <code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/supabaseMetaHealth.test.ts src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts">
     <h3>src/supabaseMetaHealth.test.ts</h3>
@@ -607,7 +647,7 @@
               <h3>src/features/platform-infrastructure/composition/createInfraAdapter.ts</h3>
               <article class="item" id="symbol-createinfraadapter" data-search="createInfraAdapter function src/features/platform-infrastructure/composition/createInfraAdapter.ts Create the canonical runtime-neutral Supabase platform adapter.&#10;&#10;The provider contributes portable workloads and reconciles Supabase-owned API resources after&#10;the selected runtime is ready. Resolved bootstrap secrets never cross the execution boundary. SupabaseAdapterOptions (options?: SupabaseAdapterOptions) =&gt; InfraServiceAdapter">
     <h4>createInfraAdapter</h4>
-    <p class="muted">function • <code>src/features/platform-infrastructure/composition/createInfraAdapter.ts:23:1</code></p>
+    <p class="muted">function • <code>src/features/platform-infrastructure/composition/createInfraAdapter.ts:24:1</code></p>
     <p>Create the canonical runtime-neutral Supabase platform adapter.
 
 The provider contributes portable workloads and reconciles Supabase-owned API resources after
@@ -784,6 +824,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabasePersistenceCredentialsAsync_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
+  module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabasePersistenceCredentialsAsync_ts[&quot;src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabasePersistenceCredentialsAsync_ts
@@ -799,6 +840,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
+  module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_types_supabase_ts
   module_src_features_platform_infrastructure_constants_databaseBootstrap_ts[&quot;src/features/platform-infrastructure/constants/databaseBootstrap.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_constants_databaseBootstrap_ts
@@ -809,6 +851,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseBackupWorkload.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_recovery_ts
@@ -825,6 +868,12 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts --&gt; module_src_features_platform_infrastructure_constants_recovery_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
@@ -844,11 +893,14 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabasePersistence_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts --&gt; module_src_types_supabase_ts
+  module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_utils_resolveSupabaseControlPlaneUrl_ts[&quot;src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_utils_resolveSupabaseControlPlaneUrl_ts
   module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts[&quot;src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts&quot;]
@@ -874,6 +926,10 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseLifecycle_test_ts
   module_src_supabaseLifecycle_test_ts --&gt; module_src_index_ts
+  module_src_supabaseMailTransport_test_ts[&quot;src/supabaseMailTransport.test.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_supabaseMailTransport_test_ts
+  module_src_supabaseMailTransport_test_ts --&gt; module_src_features_platform_infrastructure_composition_createInfraAdapter_ts
+  module_src_supabaseMailTransport_test_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseMetaHealth_test_ts
   module_src_supabaseMetaHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
@@ -959,6 +1015,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabasePersistenceCredentialsAsync_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
+  module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabasePersistenceCredentialsAsync_ts[&quot;src/features/platform-infrastructure/application/use-cases/validateSupabasePersistenceCredentialsAsync.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabasePersistenceCredentialsAsync_ts
@@ -974,6 +1031,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
+  module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_types_supabase_ts
   module_src_features_platform_infrastructure_constants_databaseBootstrap_ts[&quot;src/features/platform-infrastructure/constants/databaseBootstrap.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_constants_databaseBootstrap_ts
@@ -984,6 +1042,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseBackupWorkload.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_recovery_ts
@@ -1000,6 +1059,12 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts --&gt; module_src_features_platform_infrastructure_constants_recovery_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
@@ -1019,11 +1084,14 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabasePersistence_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts --&gt; module_src_types_supabase_ts
+  module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_utils_resolveSupabaseControlPlaneUrl_ts[&quot;src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_features_platform_infrastructure_utils_resolveSupabaseControlPlaneUrl_ts
   module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts[&quot;src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts&quot;]
@@ -1049,6 +1117,10 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseLifecycle_test_ts
   module_src_supabaseLifecycle_test_ts --&gt; module_src_index_ts
+  module_src_supabaseMailTransport_test_ts[&quot;src/supabaseMailTransport.test.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_supabaseMailTransport_test_ts
+  module_src_supabaseMailTransport_test_ts --&gt; module_src_features_platform_infrastructure_composition_createInfraAdapter_ts
+  module_src_supabaseMailTransport_test_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseMetaHealth_test_ts
   module_src_supabaseMetaHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
@@ -1107,11 +1179,14 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseDatabasePersistence_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts&quot;]
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts&quot;]
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseS3Values.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts&quot;]
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts&quot;]
+  module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts&quot;]
   module_src_features_platform_infrastructure_utils_resolveSupabaseControlPlaneUrl_ts[&quot;src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts&quot;]
   module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts[&quot;src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1121,6 +1196,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
   module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
+  module_src_supabaseMailTransport_test_ts[&quot;src/supabaseMailTransport.test.ts&quot;]
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   module_src_supabaseNativeHealth_test_ts[&quot;src/supabaseNativeHealth.test.ts&quot;]
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
@@ -1158,6 +1234,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabasePersistenceCredentialsAsync_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
+  module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_adapters_outbound_createFetchSupabaseControlPlane_ts
@@ -1169,8 +1246,10 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
+  module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_types_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_recovery_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
@@ -1179,6 +1258,8 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts --&gt; module_src_features_platform_infrastructure_constants_recovery_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
@@ -1190,6 +1271,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabasePersistence_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts --&gt; module_src_types_supabase_ts
@@ -1201,6 +1283,8 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_resolveSupabaseBootstrapCredentialsAsync_ts
   module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseLifecycle_test_ts --&gt; module_src_index_ts
+  module_src_supabaseMailTransport_test_ts --&gt; module_src_features_platform_infrastructure_composition_createInfraAdapter_ts
+  module_src_supabaseMailTransport_test_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_supabaseMetaHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_supabaseNativeHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_supabaseObjectStorageOwnership_test_ts --&gt; module_src_index_ts
@@ -1235,11 +1319,14 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseDatabasePersistence_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts&quot;]
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts&quot;]
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseS3Values.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts&quot;]
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts&quot;]
+  module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts&quot;]
   module_src_features_platform_infrastructure_utils_resolveSupabaseControlPlaneUrl_ts[&quot;src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts&quot;]
   module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts[&quot;src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1249,6 +1336,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
   module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
+  module_src_supabaseMailTransport_test_ts[&quot;src/supabaseMailTransport.test.ts&quot;]
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   module_src_supabaseNativeHealth_test_ts[&quot;src/supabaseNativeHealth.test.ts&quot;]
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
@@ -1286,6 +1374,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabasePersistenceCredentialsAsync_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
+  module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts --&gt; module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_adapters_outbound_createFetchSupabaseControlPlane_ts
@@ -1297,8 +1386,10 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_validateSupabaseAsync_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts
+  module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_features_platform_infrastructure_composition_createInfraAdapter_ts --&gt; module_src_types_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseAuthWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_recovery_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseBackupWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
@@ -1307,6 +1398,8 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts --&gt; module_src_features_platform_infrastructure_constants_recovery_ts
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts --&gt; module_src_features_platform_infrastructure_constants_supabase_ts
   module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts
@@ -1318,6 +1411,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabasePersistence_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts
+  module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts --&gt; module_src_types_supabase_ts
@@ -1329,6 +1423,8 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_resolveSupabaseBootstrapCredentialsAsync_ts
   module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseLifecycle_test_ts --&gt; module_src_index_ts
+  module_src_supabaseMailTransport_test_ts --&gt; module_src_features_platform_infrastructure_composition_createInfraAdapter_ts
+  module_src_supabaseMailTransport_test_ts --&gt; module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts
   module_src_supabaseMetaHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_supabaseNativeHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_supabaseObjectStorageOwnership_test_ts --&gt; module_src_index_ts
@@ -1365,11 +1461,14 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseDatabasePersistence_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts&quot;]
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts&quot;]
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseS3Values.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts&quot;]
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts&quot;]
+  module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts&quot;]
   module_src_features_platform_infrastructure_utils_resolveSupabaseControlPlaneUrl_ts[&quot;src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts&quot;]
   module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts[&quot;src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1379,6 +1478,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
   module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
+  module_src_supabaseMailTransport_test_ts[&quot;src/supabaseMailTransport.test.ts&quot;]
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   module_src_supabaseNativeHealth_test_ts[&quot;src/supabaseNativeHealth.test.ts&quot;]
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
@@ -1430,11 +1530,14 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseDataRestoreWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseDataRestoreWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseDatabasePersistence_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabasePersistence.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseDatabaseRestore_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts&quot;]
+  module_src_features_platform_infrastructure_domain_createSupabaseMailEnvironment_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts&quot;]
+  module_src_features_platform_infrastructure_domain_createSupabaseMailWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseS3Values_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseS3Values.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseStorageWorkload_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseStorageWorkload.ts&quot;]
   module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts[&quot;src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts&quot;]
   module_src_features_platform_infrastructure_domain_resolveSupabaseDesiredState_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts&quot;]
+  module_src_features_platform_infrastructure_domain_resolveSupabaseMailTransport_ts[&quot;src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts&quot;]
   module_src_features_platform_infrastructure_utils_resolveSupabaseControlPlaneUrl_ts[&quot;src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts&quot;]
   module_src_features_platform_infrastructure_utils_validateSupabaseBootstrapCredentials_ts[&quot;src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1444,6 +1547,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
   module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
+  module_src_supabaseMailTransport_test_ts[&quot;src/supabaseMailTransport.test.ts&quot;]
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   module_src_supabaseNativeHealth_test_ts[&quot;src/supabaseNativeHealth.test.ts&quot;]
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
@@ -1642,7 +1746,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
       <h2>src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts</h2>
       <article class="item" data-search="validateSupabaseAsync src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts Validate Supabase selection and credentials without mutating provisionable local bootstrap state.">
     <h3>validateSupabaseAsync</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts:10:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts:11:1</code></p>
     <p>Validate Supabase selection and credentials without mutating provisionable local bootstrap state.</p>
   </article>
     </section>
@@ -1676,7 +1780,7 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
       <h2>src/features/platform-infrastructure/composition/createInfraAdapter.ts</h2>
       <article class="item" data-search="createInfraAdapter src/features/platform-infrastructure/composition/createInfraAdapter.ts Create the canonical runtime-neutral Supabase platform adapter.&#10;&#10;The provider contributes portable workloads and reconciles Supabase-owned API resources after&#10;the selected runtime is ready. Resolved bootstrap secrets never cross the execution boundary.">
     <h3>createInfraAdapter</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/composition/createInfraAdapter.ts:23:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/composition/createInfraAdapter.ts:24:1</code></p>
     <p>Create the canonical runtime-neutral Supabase platform adapter.
 
 The provider contributes portable workloads and reconciles Supabase-owned API resources after
@@ -1686,21 +1790,21 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   </section><section id="view-src-features-platform-infrastructure-domain-createsupabaseauthworkload-ts" class="view" data-view="src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts" hidden>
     <section class="panel">
       <h2>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts</h2>
-      <article class="item" data-search="createSupabaseAuthWorkload src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts Create the GoTrue authentication workload from the external Auth URL and authored sign-up policy.">
+      <article class="item" data-search="createSupabaseAuthWorkload src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts Create the GoTrue authentication workload from the external Auth URL, sign-up policy and selected mail transport.">
     <h3>createSupabaseAuthWorkload</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts:11:1</code></p>
-    <p>Create the GoTrue authentication workload from the external Auth URL and authored sign-up policy.</p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts:17:1</code></p>
+    <p>Create the GoTrue authentication workload from the external Auth URL, sign-up policy and selected mail transport.</p>
   </article><article class="item" data-search="literal src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts Create one literal authentication workload value.">
     <h3>literal</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts:49:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts:60:1</code></p>
     <p>Create one literal authentication workload value.</p>
   </article><article class="item" data-search="credential src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts Create one execution-only Supabase bootstrap credential reference.">
     <h3>credential</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts:54:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts:65:1</code></p>
     <p>Create one execution-only Supabase bootstrap credential reference.</p>
   </article><article class="item" data-search="databaseUrl src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts Create one password-bearing Postgres URL materialized only by the selected runtime.">
     <h3>databaseUrl</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts:59:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseAuthWorkload.ts:70:1</code></p>
     <p>Create one password-bearing Postgres URL materialized only by the selected runtime.</p>
   </article>
     </section>
@@ -1754,6 +1858,32 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
     <h3>createSupabaseDatabaseRestore</h3>
     <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseDatabaseRestore.ts:131:1</code></p>
     <p>Project first-boot restore state for a database protected by scheduled S3 backups.</p>
+  </article>
+    </section>
+  </section><section id="view-src-features-platform-infrastructure-domain-createsupabasemailenvironment-ts" class="view" data-view="src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts" hidden>
+    <section class="panel">
+      <h2>src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts</h2>
+      <article class="item" data-search="createSupabaseMailEnvironment src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts Project the selected mail transport into the GoTrue SMTP environment; secrets stay references.">
+    <h3>createSupabaseMailEnvironment</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts:13:1</code></p>
+    <p>Project the selected mail transport into the GoTrue SMTP environment; secrets stay references.</p>
+  </article><article class="item" data-search="literal src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts Create one literal mail environment value.">
+    <h3>literal</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts:36:1</code></p>
+    <p>Create one literal mail environment value.</p>
+  </article><article class="item" data-search="credentialValue src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts Keep mail credentials as execution-bound references in the workload graph.">
+    <h3>credentialValue</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseMailEnvironment.ts:41:1</code></p>
+    <p>Keep mail credentials as execution-bound references in the workload graph.</p>
+  </article>
+    </section>
+  </section><section id="view-src-features-platform-infrastructure-domain-createsupabasemailworkload-ts" class="view" data-view="src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts" hidden>
+    <section class="panel">
+      <h2>src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts</h2>
+      <article class="item" data-search="createSupabaseMailWorkload src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts Create the local-only mail-capture workload whose web inbox exposes verification messages for inspection.">
+    <h3>createSupabaseMailWorkload</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseMailWorkload.ts:10:1</code></p>
+    <p>Create the local-only mail-capture workload whose web inbox exposes verification messages for inspection.</p>
   </article>
     </section>
   </section><section id="view-src-features-platform-infrastructure-domain-createsupabaseoperationalworkloads-ts" class="view" data-view="src/features/platform-infrastructure/domain/createSupabaseOperationalWorkloads.ts" hidden>
@@ -1836,51 +1966,51 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
       <h2>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts</h2>
       <article class="item" data-search="createSupabaseWorkloads src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Project the selected Supabase platform into one ordered runtime-neutral workload graph.">
     <h3>createSupabaseWorkloads</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:31:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:33:1</code></p>
     <p>Project the selected Supabase platform into one ordered runtime-neutral workload graph.</p>
   </article><article class="item" data-search="createDatabaseWorkload src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Create persistent Postgres 17 data and custom configuration for safe runtime recreation.">
     <h3>createDatabaseWorkload</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:62:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:66:1</code></p>
     <p>Create persistent Postgres 17 data and custom configuration for safe runtime recreation.</p>
   </article><article class="item" data-search="createDatabaseBootstrapFiles src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Compose database bootstrap SQL, including selected provider-owned migrations.">
     <h3>createDatabaseBootstrapFiles</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:92:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:96:1</code></p>
     <p>Compose database bootstrap SQL, including selected provider-owned migrations.</p>
   </article><article class="item" data-search="createDatabaseHealth src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Keep the database alive while a configured first-boot restore waits for off-host backup data.">
     <h3>createDatabaseHealth</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:117:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:121:1</code></p>
     <p>Keep the database alive while a configured first-boot restore waits for off-host backup data.</p>
   </article><article class="item" data-search="createRestWorkload src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Create the PostgREST Data API workload.">
     <h3>createRestWorkload</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:128:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:132:1</code></p>
     <p>Create the PostgREST Data API workload.</p>
   </article><article class="item" data-search="createRealtimeWorkload src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Create the Realtime workload without runtime-specific networking assumptions.">
     <h3>createRealtimeWorkload</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:155:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:159:1</code></p>
     <p>Create the Realtime workload without runtime-specific networking assumptions.</p>
   </article><article class="item" data-search="createGatewayWorkload src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Create the current Envoy gateway with portable service-DNS routes.">
     <h3>createGatewayWorkload</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:199:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:203:1</code></p>
     <p>Create the current Envoy gateway with portable service-DNS routes.</p>
   </article><article class="item" data-search="isSupabaseProductionTier src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Decide whether the selected Supabase database tier requires production persistence policy.">
     <h3>isSupabaseProductionTier</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:242:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:246:1</code></p>
     <p>Decide whether the selected Supabase database tier requires production persistence policy.</p>
   </article><article class="item" data-search="resolveLocalPublishedPort src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Resolve an exact plain-HTTP listener only for the local runtime boundary.">
     <h3>resolveLocalPublishedPort</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:249:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:253:1</code></p>
     <p>Resolve an exact plain-HTTP listener only for the local runtime boundary.</p>
   </article><article class="item" data-search="literal src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Create one literal workload value.">
     <h3>literal</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:264:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:268:1</code></p>
     <p>Create one literal workload value.</p>
   </article><article class="item" data-search="credential src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Create one execution-only control-plane credential field reference.">
     <h3>credential</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:269:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:273:1</code></p>
     <p>Create one execution-only control-plane credential field reference.</p>
   </article><article class="item" data-search="databaseUrl src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts Create one password-bearing Postgres URL materialized only by the selected runtime.">
     <h3>databaseUrl</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:274:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts:278:1</code></p>
     <p>Create one password-bearing Postgres URL materialized only by the selected runtime.</p>
   </article>
     </section>
@@ -1923,6 +2053,39 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
     <h3>failure</h3>
     <p class="muted"><code>src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts:113:1</code></p>
     <p>Create one sanitized desired-state failure.</p>
+  </article>
+    </section>
+  </section><section id="view-src-features-platform-infrastructure-domain-resolvesupabasemailtransport-ts" class="view" data-view="src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts" hidden>
+    <section class="panel">
+      <h2>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts</h2>
+      <article class="item" data-search="resolveSupabaseMailTransport src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts Resolve the mail transport that applies to the authored sign-up policy.&#10;&#10;Only `requireVerification` needs delivery; `autoSignIn` stays independent of any transport.&#10;Capture is local-only. SMTP encryption follows GoTrue&#39;s port-selected transport semantics, while&#10;credentials remain opaque references at the runtime boundary.">
+    <h3>resolveSupabaseMailTransport</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts:16:1</code></p>
+    <p>Resolve the mail transport that applies to the authored sign-up policy.
+
+Only `requireVerification` needs delivery; `autoSignIn` stays independent of any transport.
+Capture is local-only. SMTP encryption follows GoTrue&#39;s port-selected transport semantics, while
+credentials remain opaque references at the runtime boundary.</p>
+  </article><article class="item" data-search="findInvalidSmtp src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts Find the first SMTP configuration problem without echoing configured values.">
+    <h3>findInvalidSmtp</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts:41:1</code></p>
+    <p>Find the first SMTP configuration problem without echoing configured values.</p>
+  </article><article class="item" data-search="isScopedSecret src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts Check that a secret reference belongs to the current project and environment.">
+    <h3>isScopedSecret</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts:66:1</code></p>
+    <p>Check that a secret reference belongs to the current project and environment.</p>
+  </article><article class="item" data-search="isValidCredentialReference src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts Check a mail credential reference without resolving or serializing its secret material.">
+    <h3>isValidCredentialReference</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts:76:1</code></p>
+    <p>Check a mail credential reference without resolving or serializing its secret material.</p>
+  </article><article class="item" data-search="ok src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts Create one successful mail-transport resolution.">
+    <h3>ok</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts:86:1</code></p>
+    <p>Create one successful mail-transport resolution.</p>
+  </article><article class="item" data-search="failure src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts Create one sanitized mail-transport failure.">
+    <h3>failure</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/domain/resolveSupabaseMailTransport.ts:91:1</code></p>
+    <p>Create one sanitized mail-transport failure.</p>
   </article>
     </section>
   </section><section id="view-src-features-platform-infrastructure-utils-resolvesupabasecontrolplaneurl-ts" class="view" data-view="src/features/platform-infrastructure/utils/resolveSupabaseControlPlaneUrl.ts" hidden>
@@ -2154,6 +2317,23 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
     <h3>success</h3>
     <p class="muted"><code>src/supabaseLifecycle.test.ts:316:1</code></p>
     <p class="empty">No description available.</p>
+  </article>
+    </section>
+  </section><section id="view-src-supabasemailtransport-test-ts" class="view" data-view="src/supabaseMailTransport.test.ts" hidden>
+    <section class="panel">
+      <h2>src/supabaseMailTransport.test.ts</h2>
+      <article class="item" data-search="secret src/supabaseMailTransport.test.ts ">
+    <h3>secret</h3>
+    <p class="muted"><code>src/supabaseMailTransport.test.ts:13:7</code></p>
+    <p class="empty">No description available.</p>
+  </article><article class="item" data-search="createContext src/supabaseMailTransport.test.ts Create one workload-generation context for the given environment and sign-up policy.">
+    <h3>createContext</h3>
+    <p class="muted"><code>src/supabaseMailTransport.test.ts:141:1</code></p>
+    <p>Create one workload-generation context for the given environment and sign-up policy.</p>
+  </article><article class="item" data-search="success src/supabaseMailTransport.test.ts Create one successful Infra result for fixture ports.">
+    <h3>success</h3>
+    <p class="muted"><code>src/supabaseMailTransport.test.ts:173:1</code></p>
+    <p>Create one successful Infra result for fixture ports.</p>
   </article>
     </section>
   </section><section id="view-src-supabasemetahealth-test-ts" class="view" data-view="src/supabaseMetaHealth.test.ts" hidden>

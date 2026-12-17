@@ -1,5 +1,11 @@
 # @ankhorage/supabase
 
+## 0.7.0
+
+### Minor Changes
+
+- c85f0a8: Project the canonical `InfraEnvironmentSpec.mail` contract into Supabase Auth: inspectable mail capture (local environment only) and SMTP with execution-bound credential references. `requireVerification` requires a transport; `autoSignIn` is unaffected.
+
 ## 0.6.5
 
 ### Patch Changes
