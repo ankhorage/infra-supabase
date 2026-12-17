@@ -1,5 +1,11 @@
 # @ankhorage/supabase
 
+## 0.6.5
+
+### Patch Changes
+
+- 33eb04d: Prepare PostgREST to verify trusted operation credentials with public JWKs.
+
 ## 0.6.4
 
 ### Patch Changes

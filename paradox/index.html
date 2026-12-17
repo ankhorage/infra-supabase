@@ -149,7 +149,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts">
       src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts
-      <small>5 functions</small>
+      <small>9 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/application/use-cases/reconcileSupabaseAsync.ts">
@@ -234,7 +234,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts">
       src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts
-      <small>6 functions</small>
+      <small>25 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseAuthWorkload.test.ts">
@@ -244,7 +244,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseBootstrapCredentials.test.ts">
       src/supabaseBootstrapCredentials.test.ts
-      <small>4 functions</small>
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseControlPlane.test.ts">
@@ -252,9 +252,14 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/supabaseLegacyBootstrapCredentials.test.ts">
+      src/supabaseLegacyBootstrapCredentials.test.ts
+      <small>5 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseLifecycle.test.ts">
       src/supabaseLifecycle.test.ts
-      <small>6 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseMetaHealth.test.ts">
@@ -269,7 +274,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseObjectStorageOwnership.test.ts">
       src/supabaseObjectStorageOwnership.test.ts
-      <small>4 functions</small>
+      <small>5 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/supabaseOperationVerifier.test.ts">
+      src/supabaseOperationVerifier.test.ts
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabasePersistence.test.ts">
@@ -289,7 +299,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseRuntimeEndpoints.test.ts">
       src/supabaseRuntimeEndpoints.test.ts
-      <small>2 functions</small>
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/supabaseStudioHealth.test.ts">
@@ -313,7 +323,7 @@
       <div class="summary">
         <div><strong>6</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>43</strong><span class="muted">modules</span></div>
+        <div><strong>45</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -484,6 +494,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/supabaseLegacyBootstrapCredentials.test.ts src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts src/index.ts">
+    <h3>src/supabaseLegacyBootstrapCredentials.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts</code>, <code>src/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/supabaseLifecycle.test.ts src/index.ts">
     <h3>src/supabaseLifecycle.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -501,6 +516,11 @@
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/supabaseObjectStorageOwnership.test.ts src/index.ts">
     <h3>src/supabaseObjectStorageOwnership.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/supabaseOperationVerifier.test.ts src/index.ts">
+    <h3>src/supabaseOperationVerifier.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
@@ -847,6 +867,10 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseControlPlane_test_ts
   module_src_supabaseControlPlane_test_ts --&gt; module_src_index_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_supabaseLegacyBootstrapCredentials_test_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_resolveSupabaseBootstrapCredentialsAsync_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseLifecycle_test_ts
   module_src_supabaseLifecycle_test_ts --&gt; module_src_index_ts
@@ -859,6 +883,9 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseObjectStorageOwnership_test_ts
   module_src_supabaseObjectStorageOwnership_test_ts --&gt; module_src_index_ts
+  module_src_supabaseOperationVerifier_test_ts[&quot;src/supabaseOperationVerifier.test.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_supabaseOperationVerifier_test_ts
+  module_src_supabaseOperationVerifier_test_ts --&gt; module_src_index_ts
   module_src_supabasePersistence_test_ts[&quot;src/supabasePersistence.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabasePersistence_test_ts
   module_src_supabasePersistence_test_ts --&gt; module_src_index_ts
@@ -1015,6 +1042,10 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseControlPlane_test_ts
   module_src_supabaseControlPlane_test_ts --&gt; module_src_index_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_supabaseLegacyBootstrapCredentials_test_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_resolveSupabaseBootstrapCredentialsAsync_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseLifecycle_test_ts
   module_src_supabaseLifecycle_test_ts --&gt; module_src_index_ts
@@ -1027,6 +1058,9 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabaseObjectStorageOwnership_test_ts
   module_src_supabaseObjectStorageOwnership_test_ts --&gt; module_src_index_ts
+  module_src_supabaseOperationVerifier_test_ts[&quot;src/supabaseOperationVerifier.test.ts&quot;]
+  package__ankhorage_infra_supabase -.-&gt; module_src_supabaseOperationVerifier_test_ts
+  module_src_supabaseOperationVerifier_test_ts --&gt; module_src_index_ts
   module_src_supabasePersistence_test_ts[&quot;src/supabasePersistence.test.ts&quot;]
   package__ankhorage_infra_supabase -.-&gt; module_src_supabasePersistence_test_ts
   module_src_supabasePersistence_test_ts --&gt; module_src_index_ts
@@ -1085,10 +1119,12 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseAuthWorkload_test_ts[&quot;src/supabaseAuthWorkload.test.ts&quot;]
   module_src_supabaseBootstrapCredentials_test_ts[&quot;src/supabaseBootstrapCredentials.test.ts&quot;]
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
+  module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   module_src_supabaseNativeHealth_test_ts[&quot;src/supabaseNativeHealth.test.ts&quot;]
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
+  module_src_supabaseOperationVerifier_test_ts[&quot;src/supabaseOperationVerifier.test.ts&quot;]
   module_src_supabasePersistence_test_ts[&quot;src/supabasePersistence.test.ts&quot;]
   module_src_supabasePersistenceCredentials_test_ts[&quot;src/supabasePersistenceCredentials.test.ts&quot;]
   module_src_supabaseRoleBackupFilter_test_ts[&quot;src/supabaseRoleBackupFilter.test.ts&quot;]
@@ -1162,10 +1198,13 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseAuthWorkload_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_supabaseBootstrapCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseControlPlane_test_ts --&gt; module_src_index_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_resolveSupabaseBootstrapCredentialsAsync_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseLifecycle_test_ts --&gt; module_src_index_ts
   module_src_supabaseMetaHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_supabaseNativeHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_supabaseObjectStorageOwnership_test_ts --&gt; module_src_index_ts
+  module_src_supabaseOperationVerifier_test_ts --&gt; module_src_index_ts
   module_src_supabasePersistence_test_ts --&gt; module_src_index_ts
   module_src_supabasePersistenceCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseRoleBackupFilter_test_ts --&gt; module_src_index_ts
@@ -1208,10 +1247,12 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseAuthWorkload_test_ts[&quot;src/supabaseAuthWorkload.test.ts&quot;]
   module_src_supabaseBootstrapCredentials_test_ts[&quot;src/supabaseBootstrapCredentials.test.ts&quot;]
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
+  module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   module_src_supabaseNativeHealth_test_ts[&quot;src/supabaseNativeHealth.test.ts&quot;]
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
+  module_src_supabaseOperationVerifier_test_ts[&quot;src/supabaseOperationVerifier.test.ts&quot;]
   module_src_supabasePersistence_test_ts[&quot;src/supabasePersistence.test.ts&quot;]
   module_src_supabasePersistenceCredentials_test_ts[&quot;src/supabasePersistenceCredentials.test.ts&quot;]
   module_src_supabaseRoleBackupFilter_test_ts[&quot;src/supabaseRoleBackupFilter.test.ts&quot;]
@@ -1285,10 +1326,13 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseAuthWorkload_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_supabaseBootstrapCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseControlPlane_test_ts --&gt; module_src_index_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_features_platform_infrastructure_application_use_cases_resolveSupabaseBootstrapCredentialsAsync_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseLifecycle_test_ts --&gt; module_src_index_ts
   module_src_supabaseMetaHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseOperationalWorkloads_ts
   module_src_supabaseNativeHealth_test_ts --&gt; module_src_features_platform_infrastructure_domain_createSupabaseWorkloads_ts
   module_src_supabaseObjectStorageOwnership_test_ts --&gt; module_src_index_ts
+  module_src_supabaseOperationVerifier_test_ts --&gt; module_src_index_ts
   module_src_supabasePersistence_test_ts --&gt; module_src_index_ts
   module_src_supabasePersistenceCredentials_test_ts --&gt; module_src_index_ts
   module_src_supabaseRoleBackupFilter_test_ts --&gt; module_src_index_ts
@@ -1333,10 +1377,12 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseAuthWorkload_test_ts[&quot;src/supabaseAuthWorkload.test.ts&quot;]
   module_src_supabaseBootstrapCredentials_test_ts[&quot;src/supabaseBootstrapCredentials.test.ts&quot;]
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
+  module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   module_src_supabaseNativeHealth_test_ts[&quot;src/supabaseNativeHealth.test.ts&quot;]
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
+  module_src_supabaseOperationVerifier_test_ts[&quot;src/supabaseOperationVerifier.test.ts&quot;]
   module_src_supabasePersistence_test_ts[&quot;src/supabasePersistence.test.ts&quot;]
   module_src_supabasePersistenceCredentials_test_ts[&quot;src/supabasePersistenceCredentials.test.ts&quot;]
   module_src_supabaseRoleBackupFilter_test_ts[&quot;src/supabaseRoleBackupFilter.test.ts&quot;]
@@ -1396,10 +1442,12 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
   module_src_supabaseAuthWorkload_test_ts[&quot;src/supabaseAuthWorkload.test.ts&quot;]
   module_src_supabaseBootstrapCredentials_test_ts[&quot;src/supabaseBootstrapCredentials.test.ts&quot;]
   module_src_supabaseControlPlane_test_ts[&quot;src/supabaseControlPlane.test.ts&quot;]
+  module_src_supabaseLegacyBootstrapCredentials_test_ts[&quot;src/supabaseLegacyBootstrapCredentials.test.ts&quot;]
   module_src_supabaseLifecycle_test_ts[&quot;src/supabaseLifecycle.test.ts&quot;]
   module_src_supabaseMetaHealth_test_ts[&quot;src/supabaseMetaHealth.test.ts&quot;]
   module_src_supabaseNativeHealth_test_ts[&quot;src/supabaseNativeHealth.test.ts&quot;]
   module_src_supabaseObjectStorageOwnership_test_ts[&quot;src/supabaseObjectStorageOwnership.test.ts&quot;]
+  module_src_supabaseOperationVerifier_test_ts[&quot;src/supabaseOperationVerifier.test.ts&quot;]
   module_src_supabasePersistence_test_ts[&quot;src/supabasePersistence.test.ts&quot;]
   module_src_supabasePersistenceCredentials_test_ts[&quot;src/supabasePersistenceCredentials.test.ts&quot;]
   module_src_supabaseRoleBackupFilter_test_ts[&quot;src/supabaseRoleBackupFilter.test.ts&quot;]
@@ -1535,19 +1583,35 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
     <p>Provision one missing local bootstrap bundle while reusing every valid existing credential.</p>
   </article><article class="item" data-search="generateSupabaseBootstrapCredentials src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts Generate one cryptographically random provider-owned Supabase bootstrap bundle.">
     <h3>generateSupabaseBootstrapCredentials</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:36:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:44:1</code></p>
     <p>Generate one cryptographically random provider-owned Supabase bootstrap bundle.</p>
+  </article><article class="item" data-search="prepareSupabaseBootstrapCredentials src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts Derive PostgREST&#39;s complete verifier set from the provider JWT secret and an optional public signer key.">
+    <h3>prepareSupabaseBootstrapCredentials</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:60:1</code></p>
+    <p>Derive PostgREST&#39;s complete verifier set from the provider JWT secret and an optional public signer key.</p>
+  </article><article class="item" data-search="createPostgrestJwtVerificationKeys src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts Create PostgREST&#39;s JWK set without placing signing authority in the provider.">
+    <h3>createPostgrestJwtVerificationKeys</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:76:1</code></p>
+    <p>Create PostgREST&#39;s JWK set without placing signing authority in the provider.</p>
+  </article><article class="item" data-search="parseOperationJwtVerifierJwk src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts Parse the JWK that the validated bootstrap bundle permits preparation to embed.">
+    <h3>parseOperationJwtVerifierJwk</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:90:1</code></p>
+    <p>Parse the JWK that the validated bootstrap bundle permits preparation to embed.</p>
+  </article><article class="item" data-search="isRecord src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts Narrow parsed JSON to an operation-verifier object before it enters the JWK set.">
+    <h3>isRecord</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:99:1</code></p>
+    <p>Narrow parsed JSON to an operation-verifier object before it enters the JWK set.</p>
   </article><article class="item" data-search="signSupabaseJwt src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts Sign one legacy Supabase HS256 API token from the generated JWT secret.">
     <h3>signSupabaseJwt</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:51:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:104:1</code></p>
     <p>Sign one legacy Supabase HS256 API token from the generated JWT secret.</p>
   </article><article class="item" data-search="encodeJwtPart src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts Serialize one JWT object using unpadded base64url encoding.">
     <h3>encodeJwtPart</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:65:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:118:1</code></p>
     <p>Serialize one JWT object using unpadded base64url encoding.</p>
   </article><article class="item" data-search="success src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts Return one successful preparation result without exposing credential values.">
     <h3>success</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:70:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts:123:1</code></p>
     <p>Return one successful preparation result without exposing credential values.</p>
   </article>
     </section>
@@ -1887,27 +1951,103 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
       <h2>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts</h2>
       <article class="item" data-search="validateSupabaseBootstrapCredentials src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Validate the provider-owned Supabase bootstrap bundle without exposing privileged values.">
     <h3>validateSupabaseBootstrapCredentials</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:6:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:15:1</code></p>
     <p>Validate the provider-owned Supabase bootstrap bundle without exposing privileged values.</p>
+  </article><article class="item" data-search="validateSupabaseBootstrapCredentials src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts ">
+    <h3>validateSupabaseBootstrapCredentials</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:19:1</code></p>
+    <p class="empty">No description available.</p>
+  </article><article class="item" data-search="validateSupabaseBootstrapCredentials src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts ">
+    <h3>validateSupabaseBootstrapCredentials</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:23:1</code></p>
+    <p class="empty">No description available.</p>
   </article><article class="item" data-search="readCredentials src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Read every required field without using dynamic access to privileged values.">
     <h3>readCredentials</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:23:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:54:1</code></p>
     <p>Read every required field without using dynamic access to privileged values.</p>
+  </article><article class="item" data-search="isPostgrestJwkSet src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Verify that PostgREST retains the exact internal HMAC verifier while accepting only a public optional signer key.">
+    <h3>isPostgrestJwkSet</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:99:1</code></p>
+    <p>Verify that PostgREST retains the exact internal HMAC verifier while accepting only a public optional signer key.</p>
+  </article><article class="item" data-search="readPostgrestJwkSet src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Parse the one- or two-key verifier set shape accepted by PostgREST.">
+    <h3>readPostgrestJwkSet</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:116:1</code></p>
+    <p>Parse the one- or two-key verifier set shape accepted by PostgREST.</p>
+  </article><article class="item" data-search="isLegacyPostgrestKey src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Match PostgREST&#39;s legacy HMAC verifier to the bootstrap JWT secret.">
+    <h3>isLegacyPostgrestKey</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:133:1</code></p>
+    <p>Match PostgREST&#39;s legacy HMAC verifier to the bootstrap JWT secret.</p>
+  </article><article class="item" data-search="isExpectedOperationKey src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Match the configured public verifier with the JWK embedded in PostgREST&#39;s verifier set.">
+    <h3>isExpectedOperationKey</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:145:1</code></p>
+    <p>Match the configured public verifier with the JWK embedded in PostgREST&#39;s verifier set.</p>
+  </article><article class="item" data-search="isPublicOperationJwk src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Accept one asymmetric public JWK and reject private or symmetric operation signing material.">
+    <h3>isPublicOperationJwk</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:162:1</code></p>
+    <p>Accept one asymmetric public JWK and reject private or symmetric operation signing material.</p>
+  </article><article class="item" data-search="isVerificationKeyUsage src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Require optional JWK key operations to be limited to public verification.">
+    <h3>isVerificationKeyUsage</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:180:1</code></p>
+    <p>Require optional JWK key operations to be limited to public verification.</p>
+  </article><article class="item" data-search="isSupportedPublicOperationJwk src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Validate PostgREST-supported asymmetric algorithm and public-key parameter combinations.">
+    <h3>isSupportedPublicOperationJwk</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:187:1</code></p>
+    <p>Validate PostgREST-supported asymmetric algorithm and public-key parameter combinations.</p>
+  </article><article class="item" data-search="isRsaAlgorithm src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Limit RSA verifier algorithms to PostgREST&#39;s supported signature family.">
+    <h3>isRsaAlgorithm</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:197:1</code></p>
+    <p>Limit RSA verifier algorithms to PostgREST&#39;s supported signature family.</p>
+  </article><article class="item" data-search="isEcAlgorithm src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Match each ECDSA JWT algorithm to its required named curve.">
+    <h3>isEcAlgorithm</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:202:1</code></p>
+    <p>Match each ECDSA JWT algorithm to its required named curve.</p>
+  </article><article class="item" data-search="isEdCurve src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Limit EdDSA verifier curves to the PostgREST-supported public key types.">
+    <h3>isEdCurve</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:211:1</code></p>
+    <p>Limit EdDSA verifier curves to the PostgREST-supported public key types.</p>
+  </article><article class="item" data-search="isRsaPublicJwk src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Validate an RSA public JWK with Node&#39;s native key-material parser.">
+    <h3>isRsaPublicJwk</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:216:1</code></p>
+    <p>Validate an RSA public JWK with Node&#39;s native key-material parser.</p>
+  </article><article class="item" data-search="isEcPublicJwk src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Validate an ECDSA public JWK with Node&#39;s native key-material parser.">
+    <h3>isEcPublicJwk</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:222:1</code></p>
+    <p>Validate an ECDSA public JWK with Node&#39;s native key-material parser.</p>
+  </article><article class="item" data-search="isOkpPublicJwk src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Validate an Edwards-curve public JWK with Node&#39;s native key-material parser.">
+    <h3>isOkpPublicJwk</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:230:1</code></p>
+    <p>Validate an Edwards-curve public JWK with Node&#39;s native key-material parser.</p>
+  </article><article class="item" data-search="acceptsPublicJwk src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Reject malformed public JWK encodings before they reach persisted credentials.">
+    <h3>acceptsPublicJwk</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:236:1</code></p>
+    <p>Reject malformed public JWK encodings before they reach persisted credentials.</p>
+  </article><article class="item" data-search="isNonEmptyString src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Require present JWK parameter values to be non-empty strings.">
+    <h3>isNonEmptyString</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:246:1</code></p>
+    <p>Require present JWK parameter values to be non-empty strings.</p>
+  </article><article class="item" data-search="isRecord src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Narrow unknown JSON values to read-only object records.">
+    <h3>isRecord</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:251:1</code></p>
+    <p>Narrow unknown JSON values to read-only object records.</p>
   </article><article class="item" data-search="missingCredential src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Report one missing credential field without exposing any credential values.">
     <h3>missingCredential</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:60:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:256:1</code></p>
     <p>Report one missing credential field without exposing any credential values.</p>
   </article><article class="item" data-search="weakCredential src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Report one credential whose minimum length is not satisfied.">
     <h3>weakCredential</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:68:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:264:1</code></p>
     <p>Report one credential whose minimum length is not satisfied.</p>
   </article><article class="item" data-search="exactLengthCredential src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Report one credential whose exact length is not satisfied.">
     <h3>exactLengthCredential</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:76:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:272:1</code></p>
     <p>Report one credential whose exact length is not satisfied.</p>
+  </article><article class="item" data-search="invalidCredential src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Report a malformed verifier credential without including sensitive verifier material.">
+    <h3>invalidCredential</h3>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:280:1</code></p>
+    <p>Report a malformed verifier credential without including sensitive verifier material.</p>
   </article><article class="item" data-search="failure src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts Create one sanitized bootstrap-credential failure.">
     <h3>failure</h3>
-    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:84:1</code></p>
+    <p class="muted"><code>src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts:288:1</code></p>
     <p>Create one sanitized bootstrap-credential failure.</p>
   </article>
     </section>
@@ -1916,32 +2056,36 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
       <h2>src/supabaseAuthWorkload.test.ts</h2>
       <article class="item" data-search="createContext src/supabaseAuthWorkload.test.ts Create one workload-generation context with an explicit or omitted sign-up policy.">
     <h3>createContext</h3>
-    <p class="muted"><code>src/supabaseAuthWorkload.test.ts:25:1</code></p>
+    <p class="muted"><code>src/supabaseAuthWorkload.test.ts:42:1</code></p>
     <p>Create one workload-generation context with an explicit or omitted sign-up policy.</p>
   </article><article class="item" data-search="success src/supabaseAuthWorkload.test.ts Create one successful Infra result for workload-generation fixture ports.">
     <h3>success</h3>
-    <p class="muted"><code>src/supabaseAuthWorkload.test.ts:54:1</code></p>
+    <p class="muted"><code>src/supabaseAuthWorkload.test.ts:71:1</code></p>
     <p>Create one successful Infra result for workload-generation fixture ports.</p>
   </article>
     </section>
   </section><section id="view-src-supabasebootstrapcredentials-test-ts" class="view" data-view="src/supabaseBootstrapCredentials.test.ts" hidden>
     <section class="panel">
       <h2>src/supabaseBootstrapCredentials.test.ts</h2>
-      <article class="item" data-search="createContext src/supabaseBootstrapCredentials.test.ts Create one runtime-neutral Supabase execution context for bootstrap policy tests.">
+      <article class="item" data-search="expectGeneratedCredentials src/supabaseBootstrapCredentials.test.ts Assert the complete generated bootstrap bundle and its legacy authentication verifier.">
+    <h3>expectGeneratedCredentials</h3>
+    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:192:1</code></p>
+    <p>Assert the complete generated bootstrap bundle and its legacy authentication verifier.</p>
+  </article><article class="item" data-search="createContext src/supabaseBootstrapCredentials.test.ts Create one runtime-neutral Supabase execution context for bootstrap policy tests.">
     <h3>createContext</h3>
-    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:197:1</code></p>
+    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:228:1</code></p>
     <p>Create one runtime-neutral Supabase execution context for bootstrap policy tests.</p>
   </article><article class="item" data-search="verifyJwt src/supabaseBootstrapCredentials.test.ts Verify one generated legacy Supabase JWT signature and provider role.">
     <h3>verifyJwt</h3>
-    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:219:1</code></p>
+    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:250:1</code></p>
     <p>Verify one generated legacy Supabase JWT signature and provider role.</p>
   </article><article class="item" data-search="validCredentialFixture src/supabaseBootstrapCredentials.test.ts Provide one complete provider-valid bundle for supplied-credential policy tests.">
     <h3>validCredentialFixture</h3>
-    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:237:1</code></p>
+    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:268:1</code></p>
     <p>Provide one complete provider-valid bundle for supplied-credential policy tests.</p>
   </article><article class="item" data-search="success src/supabaseBootstrapCredentials.test.ts Create one successful Infra result for the in-memory credential boundary.">
     <h3>success</h3>
-    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:250:1</code></p>
+    <p class="muted"><code>src/supabaseBootstrapCredentials.test.ts:292:1</code></p>
     <p>Create one successful Infra result for the in-memory credential boundary.</p>
   </article>
     </section>
@@ -1952,6 +2096,31 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
     <h3>requestUrl</h3>
     <p class="muted"><code>src/supabaseControlPlane.test.ts:45:1</code></p>
     <p class="empty">No description available.</p>
+  </article>
+    </section>
+  </section><section id="view-src-supabaselegacybootstrapcredentials-test-ts" class="view" data-view="src/supabaseLegacyBootstrapCredentials.test.ts" hidden>
+    <section class="panel">
+      <h2>src/supabaseLegacyBootstrapCredentials.test.ts</h2>
+      <article class="item" data-search="prepareLegacyCredentialsAsync src/supabaseLegacyBootstrapCredentials.test.ts Validate a legacy bundle, prepare its derived verifier set, then require it during resolution.">
+    <h3>prepareLegacyCredentialsAsync</h3>
+    <p class="muted"><code>src/supabaseLegacyBootstrapCredentials.test.ts:40:1</code></p>
+    <p>Validate a legacy bundle, prepare its derived verifier set, then require it during resolution.</p>
+  </article><article class="item" data-search="createContext src/supabaseLegacyBootstrapCredentials.test.ts Create one preview context for legacy bootstrap credential preparation.">
+    <h3>createContext</h3>
+    <p class="muted"><code>src/supabaseLegacyBootstrapCredentials.test.ts:88:1</code></p>
+    <p>Create one preview context for legacy bootstrap credential preparation.</p>
+  </article><article class="item" data-search="legacyCredentialFixture src/supabaseLegacyBootstrapCredentials.test.ts Provide a persisted 0.6.4 bootstrap bundle that predates PostgREST verifier-set storage.">
+    <h3>legacyCredentialFixture</h3>
+    <p class="muted"><code>src/supabaseLegacyBootstrapCredentials.test.ts:107:1</code></p>
+    <p>Provide a persisted 0.6.4 bootstrap bundle that predates PostgREST verifier-set storage.</p>
+  </article><article class="item" data-search="verifierJwk src/supabaseLegacyBootstrapCredentials.test.ts Generate one valid public ES256 verifier without introducing signing material into test credentials.">
+    <h3>verifierJwk</h3>
+    <p class="muted"><code>src/supabaseLegacyBootstrapCredentials.test.ts:120:1</code></p>
+    <p>Generate one valid public ES256 verifier without introducing signing material into test credentials.</p>
+  </article><article class="item" data-search="success src/supabaseLegacyBootstrapCredentials.test.ts Create one successful Infra result for the in-memory credential boundary.">
+    <h3>success</h3>
+    <p class="muted"><code>src/supabaseLegacyBootstrapCredentials.test.ts:130:1</code></p>
+    <p>Create one successful Infra result for the in-memory credential boundary.</p>
   </article>
     </section>
   </section><section id="view-src-supabaselifecycle-test-ts" class="view" data-view="src/supabaseLifecycle.test.ts" hidden>
@@ -1977,9 +2146,13 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
     <h3>successCredentials</h3>
     <p class="muted"><code>src/supabaseLifecycle.test.ts:295:1</code></p>
     <p class="empty">No description available.</p>
+  </article><article class="item" data-search="createPostgrestJwtVerificationKeys src/supabaseLifecycle.test.ts Create the legacy HMAC verifier set used by PostgREST in lifecycle tests.">
+    <h3>createPostgrestJwtVerificationKeys</h3>
+    <p class="muted"><code>src/supabaseLifecycle.test.ts:309:1</code></p>
+    <p>Create the legacy HMAC verifier set used by PostgREST in lifecycle tests.</p>
   </article><article class="item" data-search="success src/supabaseLifecycle.test.ts ">
     <h3>success</h3>
-    <p class="muted"><code>src/supabaseLifecycle.test.ts:307:1</code></p>
+    <p class="muted"><code>src/supabaseLifecycle.test.ts:316:1</code></p>
     <p class="empty">No description available.</p>
   </article>
     </section>
@@ -2024,9 +2197,38 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
     <h3>successCredentials</h3>
     <p class="muted"><code>src/supabaseObjectStorageOwnership.test.ts:108:1</code></p>
     <p class="empty">No description available.</p>
+  </article><article class="item" data-search="createPostgrestJwtVerificationKeys src/supabaseObjectStorageOwnership.test.ts Create the legacy HMAC verifier set used by PostgREST in ownership tests.">
+    <h3>createPostgrestJwtVerificationKeys</h3>
+    <p class="muted"><code>src/supabaseObjectStorageOwnership.test.ts:122:1</code></p>
+    <p>Create the legacy HMAC verifier set used by PostgREST in ownership tests.</p>
   </article><article class="item" data-search="success src/supabaseObjectStorageOwnership.test.ts ">
     <h3>success</h3>
-    <p class="muted"><code>src/supabaseObjectStorageOwnership.test.ts:120:1</code></p>
+    <p class="muted"><code>src/supabaseObjectStorageOwnership.test.ts:129:1</code></p>
+    <p class="empty">No description available.</p>
+  </article>
+    </section>
+  </section><section id="view-src-supabaseoperationverifier-test-ts" class="view" data-view="src/supabaseOperationVerifier.test.ts" hidden>
+    <section class="panel">
+      <h2>src/supabaseOperationVerifier.test.ts</h2>
+      <article class="item" data-search="createContext src/supabaseOperationVerifier.test.ts ">
+    <h3>createContext</h3>
+    <p class="muted"><code>src/supabaseOperationVerifier.test.ts:57:1</code></p>
+    <p class="empty">No description available.</p>
+  </article><article class="item" data-search="invalidVerifiers src/supabaseOperationVerifier.test.ts ">
+    <h3>invalidVerifiers</h3>
+    <p class="muted"><code>src/supabaseOperationVerifier.test.ts:72:1</code></p>
+    <p class="empty">No description available.</p>
+  </article><article class="item" data-search="validCredentialFixture src/supabaseOperationVerifier.test.ts ">
+    <h3>validCredentialFixture</h3>
+    <p class="muted"><code>src/supabaseOperationVerifier.test.ts:100:1</code></p>
+    <p class="empty">No description available.</p>
+  </article><article class="item" data-search="missing src/supabaseOperationVerifier.test.ts ">
+    <h3>missing</h3>
+    <p class="muted"><code>src/supabaseOperationVerifier.test.ts:116:1</code></p>
+    <p class="empty">No description available.</p>
+  </article><article class="item" data-search="success src/supabaseOperationVerifier.test.ts ">
+    <h3>success</h3>
+    <p class="muted"><code>src/supabaseOperationVerifier.test.ts:120:1</code></p>
     <p class="empty">No description available.</p>
   </article>
     </section>
@@ -2064,11 +2266,11 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
       <h2>src/supabasePersistenceCredentials.test.ts</h2>
       <article class="item" data-search="createContext src/supabasePersistenceCredentials.test.ts ">
     <h3>createContext</h3>
-    <p class="muted"><code>src/supabasePersistenceCredentials.test.ts:33:1</code></p>
+    <p class="muted"><code>src/supabasePersistenceCredentials.test.ts:38:1</code></p>
     <p class="empty">No description available.</p>
   </article><article class="item" data-search="resolveCredential src/supabasePersistenceCredentials.test.ts ">
     <h3>resolveCredential</h3>
-    <p class="muted"><code>src/supabasePersistenceCredentials.test.ts:73:1</code></p>
+    <p class="muted"><code>src/supabasePersistenceCredentials.test.ts:78:1</code></p>
     <p class="empty">No description available.</p>
   </article>
     </section>
@@ -2088,9 +2290,13 @@ the selected runtime is ready. Resolved bootstrap secrets never cross the execut
     <h3>createContext</h3>
     <p class="muted"><code>src/supabaseRuntimeEndpoints.test.ts:63:1</code></p>
     <p>Create a complete environment for local or production endpoint selection.</p>
+  </article><article class="item" data-search="createCredentials src/supabaseRuntimeEndpoints.test.ts Create one complete credential bundle for endpoint selection tests.">
+    <h3>createCredentials</h3>
+    <p class="muted"><code>src/supabaseRuntimeEndpoints.test.ts:99:1</code></p>
+    <p>Create one complete credential bundle for endpoint selection tests.</p>
   </article><article class="item" data-search="createMinikubeEndpoint src/supabaseRuntimeEndpoints.test.ts Create the Minikube-owned local gateway endpoint.">
     <h3>createMinikubeEndpoint</h3>
-    <p class="muted"><code>src/supabaseRuntimeEndpoints.test.ts:107:1</code></p>
+    <p class="muted"><code>src/supabaseRuntimeEndpoints.test.ts:116:1</code></p>
     <p>Create the Minikube-owned local gateway endpoint.</p>
   </article>
     </section>

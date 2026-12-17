@@ -131,6 +131,10 @@ graph TD
   module_src_supabaseControlPlane_test_ts["src/supabaseControlPlane.test.ts"]
   package__ankhorage_infra_supabase -.-> module_src_supabaseControlPlane_test_ts
   module_src_supabaseControlPlane_test_ts --> module_src_index_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts["src/supabaseLegacyBootstrapCredentials.test.ts"]
+  package__ankhorage_infra_supabase -.-> module_src_supabaseLegacyBootstrapCredentials_test_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --> module_src_features_platform_infrastructure_application_use_cases_resolveSupabaseBootstrapCredentialsAsync_ts
+  module_src_supabaseLegacyBootstrapCredentials_test_ts --> module_src_index_ts
   module_src_supabaseLifecycle_test_ts["src/supabaseLifecycle.test.ts"]
   package__ankhorage_infra_supabase -.-> module_src_supabaseLifecycle_test_ts
   module_src_supabaseLifecycle_test_ts --> module_src_index_ts
@@ -143,6 +147,9 @@ graph TD
   module_src_supabaseObjectStorageOwnership_test_ts["src/supabaseObjectStorageOwnership.test.ts"]
   package__ankhorage_infra_supabase -.-> module_src_supabaseObjectStorageOwnership_test_ts
   module_src_supabaseObjectStorageOwnership_test_ts --> module_src_index_ts
+  module_src_supabaseOperationVerifier_test_ts["src/supabaseOperationVerifier.test.ts"]
+  package__ankhorage_infra_supabase -.-> module_src_supabaseOperationVerifier_test_ts
+  module_src_supabaseOperationVerifier_test_ts --> module_src_index_ts
   module_src_supabasePersistence_test_ts["src/supabasePersistence.test.ts"]
   package__ankhorage_infra_supabase -.-> module_src_supabasePersistence_test_ts
   module_src_supabasePersistence_test_ts --> module_src_index_ts

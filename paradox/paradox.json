@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.4",
+      "value": "v0.6.5",
       "color": "cb3837"
     },
     {
@@ -419,6 +419,15 @@
       "exports": []
     },
     {
+      "path": "src/supabaseLegacyBootstrapCredentials.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts",
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/supabaseLifecycle.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -444,6 +453,14 @@
     },
     {
       "path": "src/supabaseObjectStorageOwnership.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/supabaseOperationVerifier.test.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/index.ts"
@@ -879,7 +896,43 @@
       "description": "Generate one cryptographically random provider-owned Supabase bootstrap bundle.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 36,
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "prepareSupabaseBootstrapCredentials",
+      "description": "Derive PostgREST's complete verifier set from the provider JWT secret and an optional public signer key.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPostgrestJwtVerificationKeys",
+      "description": "Create PostgREST's JWK set without placing signing authority in the provider.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseOperationJwtVerifierJwk",
+      "description": "Parse the JWK that the validated bootstrap bundle permits preparation to embed.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
+        "line": 90,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Narrow parsed JSON to an operation-verifier object before it enters the JWK set.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
+        "line": 99,
         "column": 1
       }
     },
@@ -888,7 +941,7 @@
       "description": "Sign one legacy Supabase HS256 API token from the generated JWT secret.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 51,
+        "line": 104,
         "column": 1
       }
     },
@@ -897,7 +950,7 @@
       "description": "Serialize one JWT object using unpadded base64url encoding.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 65,
+        "line": 118,
         "column": 1
       }
     },
@@ -906,7 +959,7 @@
       "description": "Return one successful preparation result without exposing credential values.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 70,
+        "line": 123,
         "column": 1
       }
     },
@@ -1473,7 +1526,25 @@
       "description": "Validate the provider-owned Supabase bootstrap bundle without exposing privileged values.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
-        "line": 6,
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateSupabaseBootstrapCredentials",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateSupabaseBootstrapCredentials",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 23,
         "column": 1
       }
     },
@@ -1482,7 +1553,151 @@
       "description": "Read every required field without using dynamic access to privileged values.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
-        "line": 23,
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPostgrestJwkSet",
+      "description": "Verify that PostgREST retains the exact internal HMAC verifier while accepting only a public optional signer key.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "readPostgrestJwkSet",
+      "description": "Parse the one- or two-key verifier set shape accepted by PostgREST.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLegacyPostgrestKey",
+      "description": "Match PostgREST's legacy HMAC verifier to the bootstrap JWT secret.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 133,
+        "column": 1
+      }
+    },
+    {
+      "name": "isExpectedOperationKey",
+      "description": "Match the configured public verifier with the JWK embedded in PostgREST's verifier set.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPublicOperationJwk",
+      "description": "Accept one asymmetric public JWK and reject private or symmetric operation signing material.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 162,
+        "column": 1
+      }
+    },
+    {
+      "name": "isVerificationKeyUsage",
+      "description": "Require optional JWK key operations to be limited to public verification.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 180,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSupportedPublicOperationJwk",
+      "description": "Validate PostgREST-supported asymmetric algorithm and public-key parameter combinations.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 187,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRsaAlgorithm",
+      "description": "Limit RSA verifier algorithms to PostgREST's supported signature family.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 197,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEcAlgorithm",
+      "description": "Match each ECDSA JWT algorithm to its required named curve.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 202,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEdCurve",
+      "description": "Limit EdDSA verifier curves to the PostgREST-supported public key types.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 211,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRsaPublicJwk",
+      "description": "Validate an RSA public JWK with Node's native key-material parser.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 216,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEcPublicJwk",
+      "description": "Validate an ECDSA public JWK with Node's native key-material parser.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 222,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOkpPublicJwk",
+      "description": "Validate an Edwards-curve public JWK with Node's native key-material parser.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 230,
+        "column": 1
+      }
+    },
+    {
+      "name": "acceptsPublicJwk",
+      "description": "Reject malformed public JWK encodings before they reach persisted credentials.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 236,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNonEmptyString",
+      "description": "Require present JWK parameter values to be non-empty strings.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 246,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Narrow unknown JSON values to read-only object records.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 251,
         "column": 1
       }
     },
@@ -1491,7 +1706,7 @@
       "description": "Report one missing credential field without exposing any credential values.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
-        "line": 60,
+        "line": 256,
         "column": 1
       }
     },
@@ -1500,7 +1715,7 @@
       "description": "Report one credential whose minimum length is not satisfied.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
-        "line": 68,
+        "line": 264,
         "column": 1
       }
     },
@@ -1509,7 +1724,16 @@
       "description": "Report one credential whose exact length is not satisfied.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
-        "line": 76,
+        "line": 272,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidCredential",
+      "description": "Report a malformed verifier credential without including sensitive verifier material.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
+        "line": 280,
         "column": 1
       }
     },
@@ -1518,7 +1742,7 @@
       "description": "Create one sanitized bootstrap-credential failure.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts",
-        "line": 84,
+        "line": 288,
         "column": 1
       }
     },
@@ -1527,7 +1751,7 @@
       "description": "Create one workload-generation context with an explicit or omitted sign-up policy.",
       "sourceLocation": {
         "filePath": "src/supabaseAuthWorkload.test.ts",
-        "line": 25,
+        "line": 42,
         "column": 1
       }
     },
@@ -1536,7 +1760,16 @@
       "description": "Create one successful Infra result for workload-generation fixture ports.",
       "sourceLocation": {
         "filePath": "src/supabaseAuthWorkload.test.ts",
-        "line": 54,
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectGeneratedCredentials",
+      "description": "Assert the complete generated bootstrap bundle and its legacy authentication verifier.",
+      "sourceLocation": {
+        "filePath": "src/supabaseBootstrapCredentials.test.ts",
+        "line": 192,
         "column": 1
       }
     },
@@ -1545,7 +1778,7 @@
       "description": "Create one runtime-neutral Supabase execution context for bootstrap policy tests.",
       "sourceLocation": {
         "filePath": "src/supabaseBootstrapCredentials.test.ts",
-        "line": 197,
+        "line": 228,
         "column": 1
       }
     },
@@ -1554,7 +1787,7 @@
       "description": "Verify one generated legacy Supabase JWT signature and provider role.",
       "sourceLocation": {
         "filePath": "src/supabaseBootstrapCredentials.test.ts",
-        "line": 219,
+        "line": 250,
         "column": 1
       }
     },
@@ -1563,7 +1796,7 @@
       "description": "Provide one complete provider-valid bundle for supplied-credential policy tests.",
       "sourceLocation": {
         "filePath": "src/supabaseBootstrapCredentials.test.ts",
-        "line": 237,
+        "line": 268,
         "column": 1
       }
     },
@@ -1572,7 +1805,7 @@
       "description": "Create one successful Infra result for the in-memory credential boundary.",
       "sourceLocation": {
         "filePath": "src/supabaseBootstrapCredentials.test.ts",
-        "line": 250,
+        "line": 292,
         "column": 1
       }
     },
@@ -1582,6 +1815,51 @@
       "sourceLocation": {
         "filePath": "src/supabaseControlPlane.test.ts",
         "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "prepareLegacyCredentialsAsync",
+      "description": "Validate a legacy bundle, prepare its derived verifier set, then require it during resolution.",
+      "sourceLocation": {
+        "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "createContext",
+      "description": "Create one preview context for legacy bootstrap credential preparation.",
+      "sourceLocation": {
+        "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "legacyCredentialFixture",
+      "description": "Provide a persisted 0.6.4 bootstrap bundle that predates PostgREST verifier-set storage.",
+      "sourceLocation": {
+        "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "name": "verifierJwk",
+      "description": "Generate one valid public ES256 verifier without introducing signing material into test credentials.",
+      "sourceLocation": {
+        "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "success",
+      "description": "Create one successful Infra result for the in-memory credential boundary.",
+      "sourceLocation": {
+        "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "line": 130,
         "column": 1
       }
     },
@@ -1631,11 +1909,20 @@
       }
     },
     {
+      "name": "createPostgrestJwtVerificationKeys",
+      "description": "Create the legacy HMAC verifier set used by PostgREST in lifecycle tests.",
+      "sourceLocation": {
+        "filePath": "src/supabaseLifecycle.test.ts",
+        "line": 309,
+        "column": 1
+      }
+    },
+    {
       "name": "success",
       "description": null,
       "sourceLocation": {
         "filePath": "src/supabaseLifecycle.test.ts",
-        "line": 307,
+        "line": 316,
         "column": 1
       }
     },
@@ -1703,10 +1990,64 @@
       }
     },
     {
+      "name": "createPostgrestJwtVerificationKeys",
+      "description": "Create the legacy HMAC verifier set used by PostgREST in ownership tests.",
+      "sourceLocation": {
+        "filePath": "src/supabaseObjectStorageOwnership.test.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
       "name": "success",
       "description": null,
       "sourceLocation": {
         "filePath": "src/supabaseObjectStorageOwnership.test.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "createContext",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/supabaseOperationVerifier.test.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidVerifiers",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/supabaseOperationVerifier.test.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "validCredentialFixture",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/supabaseOperationVerifier.test.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "missing",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/supabaseOperationVerifier.test.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "success",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/supabaseOperationVerifier.test.ts",
         "line": 120,
         "column": 1
       }
@@ -1770,7 +2111,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/supabasePersistenceCredentials.test.ts",
-        "line": 33,
+        "line": 38,
         "column": 1
       }
     },
@@ -1779,7 +2120,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/supabasePersistenceCredentials.test.ts",
-        "line": 73,
+        "line": 78,
         "column": 1
       }
     },
@@ -1802,11 +2143,20 @@
       }
     },
     {
+      "name": "createCredentials",
+      "description": "Create one complete credential bundle for endpoint selection tests.",
+      "sourceLocation": {
+        "filePath": "src/supabaseRuntimeEndpoints.test.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
       "name": "createMinikubeEndpoint",
       "description": "Create the Minikube-owned local gateway endpoint.",
       "sourceLocation": {
         "filePath": "src/supabaseRuntimeEndpoints.test.ts",
-        "line": 107,
+        "line": 116,
         "column": 1
       }
     },
@@ -1899,6 +2249,16 @@
         "sourcePath": "src/supabaseControlPlane.test.ts"
       },
       {
+        "fromPath": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toPath": "src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromPath": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
         "fromPath": "src/supabaseLifecycle.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "src/supabaseLifecycle.test.ts"
@@ -1917,6 +2277,11 @@
         "fromPath": "src/supabaseObjectStorageOwnership.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "src/supabaseObjectStorageOwnership.test.ts"
+      },
+      {
+        "fromPath": "src/supabaseOperationVerifier.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
       },
       {
         "fromPath": "src/supabasePersistence.test.ts",
@@ -2364,8 +2729,8 @@
       },
       {
         "fromSymbol": "src/supabaseBootstrapCredentials.test.ts",
-        "toSymbol": "verifyJwt",
-        "callExpression": "verifyJwt",
+        "toSymbol": "expectGeneratedCredentials",
+        "callExpression": "expectGeneratedCredentials",
         "sourcePath": "src/supabaseBootstrapCredentials.test.ts"
       },
       {
@@ -2390,6 +2755,18 @@
         "fromSymbol": "persistAsync",
         "toSymbol": "success",
         "callExpression": "success",
+        "sourcePath": "src/supabaseBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "expectGeneratedCredentials",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/supabaseBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "expectGeneratedCredentials",
+        "toSymbol": "verifyJwt",
+        "callExpression": "verifyJwt",
         "sourcePath": "src/supabaseBootstrapCredentials.test.ts"
       },
       {
@@ -2457,6 +2834,90 @@
         "toSymbol": "listBucketsAsync",
         "callExpression": "invalid.listBucketsAsync",
         "sourcePath": "src/supabaseControlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "legacyCredentialFixture",
+        "callExpression": "legacyCredentialFixture",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "prepareLegacyCredentialsAsync",
+        "callExpression": "prepareLegacyCredentialsAsync",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "verifierJwk",
+        "callExpression": "verifierJwk",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "prepareLegacyCredentialsAsync",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "prepareLegacyCredentialsAsync",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "prepareLegacyCredentialsAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "prepareLegacyCredentialsAsync",
+        "toSymbol": "resolveSupabaseBootstrapCredentialsAsync",
+        "callExpression": "resolveSupabaseBootstrapCredentialsAsync",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "prepareLegacyCredentialsAsync",
+        "toSymbol": "read",
+        "callExpression": "store.read",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "findAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "resolveAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "persistAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "verifierJwk",
+        "toSymbol": "generateKeyPairSync",
+        "callExpression": "generateKeyPairSync",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
       },
       {
         "fromSymbol": "src/supabaseLifecycle.test.ts",
@@ -2564,6 +3025,12 @@
         "fromSymbol": "successCredentials",
         "toSymbol": "success",
         "callExpression": "success",
+        "sourcePath": "src/supabaseLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "successCredentials",
+        "toSymbol": "createPostgrestJwtVerificationKeys",
+        "callExpression": "createPostgrestJwtVerificationKeys",
         "sourcePath": "src/supabaseLifecycle.test.ts"
       },
       {
@@ -2697,6 +3164,72 @@
         "toSymbol": "success",
         "callExpression": "success",
         "sourcePath": "src/supabaseObjectStorageOwnership.test.ts"
+      },
+      {
+        "fromSymbol": "successCredentials",
+        "toSymbol": "createPostgrestJwtVerificationKeys",
+        "callExpression": "createPostgrestJwtVerificationKeys",
+        "sourcePath": "src/supabaseObjectStorageOwnership.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseOperationVerifier.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseOperationVerifier.test.ts",
+        "toSymbol": "invalidVerifiers",
+        "callExpression": "invalidVerifiers",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseOperationVerifier.test.ts",
+        "toSymbol": "validCredentialFixture",
+        "callExpression": "validCredentialFixture",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseOperationVerifier.test.ts",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseOperationVerifier.test.ts",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseOperationVerifier.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "findAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "resolveAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "resolveAsync",
+        "toSymbol": "missing",
+        "callExpression": "missing",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
+      },
+      {
+        "fromSymbol": "persistAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/supabaseOperationVerifier.test.ts"
       },
       {
         "fromSymbol": "src/supabasePersistence.test.ts",
@@ -2876,6 +3409,12 @@
         "fromSymbol": "deleteBucketAsync",
         "toSymbol": "capture",
         "callExpression": "this.capture",
+        "sourcePath": "src/supabaseRuntimeEndpoints.test.ts"
+      },
+      {
+        "fromSymbol": "resolveAsync",
+        "toSymbol": "createCredentials",
+        "callExpression": "createCredentials",
         "sourcePath": "src/supabaseRuntimeEndpoints.test.ts"
       },
       {
@@ -3425,9 +3964,153 @@
         "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
       },
       {
+        "fromSymbol": "validateSupabaseBootstrapCredentials",
+        "toSymbol": "isPostgrestJwkSet",
+        "callExpression": "isPostgrestJwkSet",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "validateSupabaseBootstrapCredentials",
+        "toSymbol": "invalidCredential",
+        "callExpression": "invalidCredential",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "validateSupabaseBootstrapCredentials",
+        "toSymbol": "isPublicOperationJwk",
+        "callExpression": "isPublicOperationJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
         "fromSymbol": "readCredentials",
         "toSymbol": "missingCredential",
         "callExpression": "missingCredential",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isPostgrestJwkSet",
+        "toSymbol": "readPostgrestJwkSet",
+        "callExpression": "readPostgrestJwkSet",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isPostgrestJwkSet",
+        "toSymbol": "isLegacyPostgrestKey",
+        "callExpression": "isLegacyPostgrestKey",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isPostgrestJwkSet",
+        "toSymbol": "isExpectedOperationKey",
+        "callExpression": "isExpectedOperationKey",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isExpectedOperationKey",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isExpectedOperationKey",
+        "toSymbol": "isPublicOperationJwk",
+        "callExpression": "isPublicOperationJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isPublicOperationJwk",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isPublicOperationJwk",
+        "toSymbol": "isVerificationKeyUsage",
+        "callExpression": "isVerificationKeyUsage",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isPublicOperationJwk",
+        "toSymbol": "isSupportedPublicOperationJwk",
+        "callExpression": "isSupportedPublicOperationJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isSupportedPublicOperationJwk",
+        "toSymbol": "isRsaAlgorithm",
+        "callExpression": "isRsaAlgorithm",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isSupportedPublicOperationJwk",
+        "toSymbol": "isRsaPublicJwk",
+        "callExpression": "isRsaPublicJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isSupportedPublicOperationJwk",
+        "toSymbol": "isEcAlgorithm",
+        "callExpression": "isEcAlgorithm",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isSupportedPublicOperationJwk",
+        "toSymbol": "isEcPublicJwk",
+        "callExpression": "isEcPublicJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isSupportedPublicOperationJwk",
+        "toSymbol": "isEdCurve",
+        "callExpression": "isEdCurve",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isSupportedPublicOperationJwk",
+        "toSymbol": "isOkpPublicJwk",
+        "callExpression": "isOkpPublicJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isRsaPublicJwk",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isRsaPublicJwk",
+        "toSymbol": "acceptsPublicJwk",
+        "callExpression": "acceptsPublicJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isEcPublicJwk",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isEcPublicJwk",
+        "toSymbol": "acceptsPublicJwk",
+        "callExpression": "acceptsPublicJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isOkpPublicJwk",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "isOkpPublicJwk",
+        "toSymbol": "acceptsPublicJwk",
+        "callExpression": "acceptsPublicJwk",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "acceptsPublicJwk",
+        "toSymbol": "createPublicKey",
+        "callExpression": "createPublicKey",
         "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
       },
       {
@@ -3444,6 +4127,12 @@
       },
       {
         "fromSymbol": "exactLengthCredential",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
+      },
+      {
+        "fromSymbol": "invalidCredential",
         "toSymbol": "failure",
         "callExpression": "failure",
         "sourcePath": "src/features/platform-infrastructure/utils/validateSupabaseBootstrapCredentials.ts"
@@ -3600,8 +4289,8 @@
       },
       {
         "fromSymbol": "prepareSupabaseBootstrapCredentialsAsync",
-        "toSymbol": "validateSupabaseBootstrapCredentials",
-        "callExpression": "validateSupabaseBootstrapCredentials",
+        "toSymbol": "prepareSupabaseBootstrapCredentials",
+        "callExpression": "prepareSupabaseBootstrapCredentials",
         "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
       },
       {
@@ -3630,8 +4319,38 @@
       },
       {
         "fromSymbol": "generateSupabaseBootstrapCredentials",
+        "toSymbol": "createPostgrestJwtVerificationKeys",
+        "callExpression": "createPostgrestJwtVerificationKeys",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
+      },
+      {
+        "fromSymbol": "generateSupabaseBootstrapCredentials",
         "toSymbol": "signSupabaseJwt",
         "callExpression": "signSupabaseJwt",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareSupabaseBootstrapCredentials",
+        "toSymbol": "validateSupabaseBootstrapCredentials",
+        "callExpression": "validateSupabaseBootstrapCredentials",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareSupabaseBootstrapCredentials",
+        "toSymbol": "createPostgrestJwtVerificationKeys",
+        "callExpression": "createPostgrestJwtVerificationKeys",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
+      },
+      {
+        "fromSymbol": "createPostgrestJwtVerificationKeys",
+        "toSymbol": "parseOperationJwtVerifierJwk",
+        "callExpression": "parseOperationJwtVerifierJwk",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
+      },
+      {
+        "fromSymbol": "parseOperationJwtVerifierJwk",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
         "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
       },
       {
