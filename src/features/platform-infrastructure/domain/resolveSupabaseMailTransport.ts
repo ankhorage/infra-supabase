@@ -1,38 +1,31 @@
 import type {
   InfraExecutionContext,
+  InfraMailCredentialRef,
+  InfraMailSpec,
   InfraResult,
   InfraSecretReference,
 } from '@ankhorage/contracts/infra';
-
-import type { SupabaseMailTransport } from '../../../types/supabase.js';
 
 /***
  * Resolve the mail transport that applies to the authored sign-up policy.
  *
  * Only `requireVerification` needs delivery; `autoSignIn` stays independent of any transport.
- * Capture is local-only and SMTP requires explicit, well-formed secret-store references for the
- * current project and environment.
+ * SMTP encryption follows GoTrue's port-selected transport semantics, while credentials remain
+ * opaque references at the runtime boundary.
  */
 export function resolveSupabaseMailTransport(
   context: InfraExecutionContext,
-  mail: SupabaseMailTransport | undefined,
-): InfraResult<SupabaseMailTransport | undefined> {
+): InfraResult<InfraMailSpec | undefined> {
   if (context.desired.auth?.provider !== 'supabase') return ok(undefined);
   if (context.desired.auth.signUp?.signUpPolicy !== 'requireVerification') return ok(undefined);
+  const { mail } = context.desired;
   if (mail === undefined) {
     return failure(
       'supabase-mail-transport-missing',
-      'Supabase sign-up policy requireVerification requires an explicit mail transport option.',
+      'Supabase sign-up policy requireVerification requires an explicit mail transport.',
     );
   }
-  if (mail.kind === 'capture') {
-    return context.environment === 'local'
-      ? ok(mail)
-      : failure(
-          'supabase-mail-capture-local-only',
-          'Supabase mail capture is available only in the local environment; configure SMTP instead.',
-        );
-  }
+  if (mail.transport === 'capture') return ok(mail);
   const invalid = findInvalidSmtp(context, mail);
   return invalid === undefined ? ok(mail) : failure('supabase-mail-smtp-invalid', invalid);
 }
@@ -40,18 +33,25 @@ export function resolveSupabaseMailTransport(
 /*** Find the first SMTP configuration problem without echoing configured values. */
 function findInvalidSmtp(
   context: InfraExecutionContext,
-  mail: Extract<SupabaseMailTransport, { kind: 'smtp' }>,
+  mail: Extract<InfraMailSpec, { transport: 'smtp' }>,
 ): string | undefined {
   if (mail.host.trim() === '') return 'Supabase SMTP host must not be empty.';
   if (!Number.isInteger(mail.port) || mail.port < 1 || mail.port > 65535) {
     return 'Supabase SMTP port must be an integer from 1 to 65535.';
   }
-  if (!/^[^\s@]+@[^\s@]+$/u.test(mail.senderEmail)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(mail.sender.address)) {
     return 'Supabase SMTP sender email must be an email address.';
   }
-  const foreign = [mail.username, mail.password].some((ref) => !isScopedSecret(context, ref));
-  return foreign
-    ? 'Supabase SMTP credentials must be secret-store references for this project and environment.'
+  if (mail.encryption === 'implicit-tls' && mail.port !== 465) {
+    return 'Supabase implicit TLS SMTP requires port 465.';
+  }
+  if (mail.encryption === 'starttls' && mail.port === 465) {
+    return 'Supabase STARTTLS SMTP must not use port 465.';
+  }
+  return [mail.credentials.username, mail.credentials.password].some(
+    (reference) => !isValidCredentialReference(context, reference),
+  )
+    ? 'Supabase SMTP credentials must be valid execution-bound references.'
     : undefined;
 }
 
@@ -65,10 +65,18 @@ function isScopedSecret(context: InfraExecutionContext, ref: InfraSecretReferenc
   );
 }
 
+/*** Check a mail credential reference without resolving or serializing its secret material. */
+function isValidCredentialReference(
+  context: InfraExecutionContext,
+  reference: InfraMailCredentialRef,
+): boolean {
+  return reference.source === 'secret-store'
+    ? isScopedSecret(context, reference)
+    : reference.name !== '';
+}
+
 /*** Create one successful mail-transport resolution. */
-function ok(
-  value: SupabaseMailTransport | undefined,
-): InfraResult<SupabaseMailTransport | undefined> {
+function ok(value: InfraMailSpec | undefined): InfraResult<InfraMailSpec | undefined> {
   return { ok: true, value, diagnostics: [] };
 }
 

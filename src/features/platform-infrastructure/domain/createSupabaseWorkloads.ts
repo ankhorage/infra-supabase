@@ -1,12 +1,12 @@
 import type {
   InfraExecutionContext,
+  InfraMailSpec,
   InfraWorkloadScalarValue,
   InfraWorkloadSpec,
   InfraWorkloadValue,
 } from '@ankhorage/contracts/infra';
 import { SUPABASE_VAULT_MIGRATION_SQL } from '@ankhorage/secrets-supabase-vault/migrations';
 
-import type { SupabaseMailTransport } from '../../../types/supabase.js';
 import {
   SUPABASE_DATABASE_JWT_SQL,
   SUPABASE_DATABASE_REALTIME_SQL,
@@ -32,7 +32,7 @@ import { createSupabaseStorageWorkload } from './createSupabaseStorageWorkload.j
 /*** Project the selected Supabase platform into one ordered runtime-neutral workload graph. */
 export function createSupabaseWorkloads(
   context: InfraExecutionContext,
-  mail?: SupabaseMailTransport,
+  mail?: InfraMailSpec,
 ): readonly InfraWorkloadSpec[] {
   const baseUrl = context.desired.networking?.publicBaseUrl ?? '';
   const [imgproxy, meta, studio] = createSupabaseOperationalWorkloads(context, baseUrl);
@@ -42,7 +42,7 @@ export function createSupabaseWorkloads(
   return [
     createDatabaseWorkload(context),
     createSupabaseAuthWorkload(context, baseUrl, mail),
-    ...(mail?.kind === 'capture' ? [createSupabaseMailWorkload()] : []),
+    ...(mail?.transport === 'capture' ? [createSupabaseMailWorkload()] : []),
     createRestWorkload(),
     createRealtimeWorkload(),
     ...(ownsObjectStorage ? [imgproxy, createSupabaseStorageWorkload(context, baseUrl)] : []),

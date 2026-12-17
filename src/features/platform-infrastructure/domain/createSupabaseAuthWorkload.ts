@@ -1,11 +1,11 @@
 import type {
   InfraExecutionContext,
+  InfraMailSpec,
   InfraWorkloadScalarValue,
   InfraWorkloadSpec,
   InfraWorkloadValue,
 } from '@ankhorage/contracts/infra';
 
-import type { SupabaseMailTransport } from '../../../types/supabase.js';
 import {
   SUPABASE_BOOTSTRAP_CREDENTIAL,
   SUPABASE_IMAGES,
@@ -17,7 +17,7 @@ import { createSupabaseMailEnvironment } from './createSupabaseMailEnvironment.j
 export function createSupabaseAuthWorkload(
   context: InfraExecutionContext,
   baseUrl: string,
-  mail?: SupabaseMailTransport,
+  mail?: InfraMailSpec,
 ): InfraWorkloadSpec {
   return {
     id: 'supabase-auth',
@@ -51,7 +51,7 @@ export function createSupabaseAuthWorkload(
     replicas: 1,
     dependsOn: {
       'supabase-db': true,
-      ...(mail?.kind === 'capture' ? { [SUPABASE_MAIL_WORKLOAD_ID]: true } : {}),
+      ...(mail?.transport === 'capture' ? { [SUPABASE_MAIL_WORKLOAD_ID]: true } : {}),
     },
   };
 }

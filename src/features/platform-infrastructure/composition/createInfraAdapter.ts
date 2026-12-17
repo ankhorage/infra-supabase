@@ -25,13 +25,13 @@ export function createInfraAdapter(options: SupabaseAdapterOptions = {}): InfraS
   const controlPlane = options.controlPlane ?? createFetchSupabaseControlPlane();
   return {
     descriptor: infraAdapterDescriptor,
-    validateAsync: (context) => validateSupabaseAsync(context, options.mail),
+    validateAsync: (context) => validateSupabaseAsync(context),
     planAsync: (context) => Promise.resolve(planSupabase(context)),
     prepareAsync: (context) => prepareSupabaseBootstrapCredentialsAsync(context),
     desiredWorkloadsAsync: (context) => {
       const desired = resolveSupabaseDesiredState(context);
       if (!desired.ok) return Promise.resolve(desired);
-      const mail = resolveSupabaseMailTransport(context, options.mail);
+      const mail = resolveSupabaseMailTransport(context);
       if (!mail.ok) return Promise.resolve(mail);
       return Promise.resolve({
         ok: true,

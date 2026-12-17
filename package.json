@@ -56,7 +56,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/contracts": "^26.13.0",
+    "@ankhorage/contracts": "^29.6.1",
     "@ankhorage/secrets-supabase-vault": "^2.0.0"
   },
   "devDependencies": {

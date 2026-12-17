@@ -1,8 +1,4 @@
-import type {
-  InfraOwnedResource,
-  InfraResult,
-  InfraSecretReference,
-} from '@ankhorage/contracts/infra';
+import type { InfraOwnedResource, InfraResult } from '@ankhorage/contracts/infra';
 
 export interface SupabaseControlPlaneRequest {
   readonly baseUrl: string;
@@ -21,28 +17,8 @@ export interface SupabaseControlPlane {
   ): Promise<InfraResult<null>>;
 }
 
-/** Local-only inspectable mail capture; messages never leave the runtime. */
-export interface SupabaseMailCaptureTransport {
-  readonly kind: 'capture';
-}
-
-/** Explicit SMTP delivery; credentials are secret-store references resolved only by the runtime. */
-export interface SupabaseSmtpMailTransport {
-  readonly kind: 'smtp';
-  readonly host: string;
-  readonly port: number;
-  readonly senderEmail: string;
-  readonly senderName?: string;
-  readonly username: InfraSecretReference;
-  readonly password: InfraSecretReference;
-}
-
-export type SupabaseMailTransport = SupabaseMailCaptureTransport | SupabaseSmtpMailTransport;
-
 export interface SupabaseAdapterOptions {
   readonly controlPlane?: SupabaseControlPlane;
-  /** Required whenever the authored sign-up policy is `requireVerification`. */
-  readonly mail?: SupabaseMailTransport;
 }
 
 export interface SupabaseBootstrapCredentials {

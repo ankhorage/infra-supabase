@@ -6,7 +6,4 @@ export type {
   SupabaseAdapterOptions,
   SupabaseControlPlane,
   SupabaseControlPlaneRequest,
-  SupabaseMailCaptureTransport,
-  SupabaseMailTransport,
-  SupabaseSmtpMailTransport,
 } from './types/supabase.js';
