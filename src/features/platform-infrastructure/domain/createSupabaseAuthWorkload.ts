@@ -1,16 +1,23 @@
 import type {
   InfraExecutionContext,
+  InfraMailSpec,
   InfraWorkloadScalarValue,
   InfraWorkloadSpec,
   InfraWorkloadValue,
 } from '@ankhorage/contracts/infra';
 
-import { SUPABASE_BOOTSTRAP_CREDENTIAL, SUPABASE_IMAGES } from '../constants/supabase.js';
+import {
+  SUPABASE_BOOTSTRAP_CREDENTIAL,
+  SUPABASE_IMAGES,
+  SUPABASE_MAIL_WORKLOAD_ID,
+} from '../constants/supabase.js';
+import { createSupabaseMailEnvironment } from './createSupabaseMailEnvironment.js';
 
-/*** Create the GoTrue authentication workload from the external Auth URL and authored sign-up policy. */
+/*** Create the GoTrue authentication workload from the external Auth URL, sign-up policy and selected mail transport. */
 export function createSupabaseAuthWorkload(
   context: InfraExecutionContext,
   baseUrl: string,
+  mail?: InfraMailSpec,
 ): InfraWorkloadSpec {
   return {
     id: 'supabase-auth',
@@ -37,11 +44,15 @@ export function createSupabaseAuthWorkload(
         context.desired.auth?.signUp?.signUpPolicy === 'requireVerification' ? 'false' : 'true',
       ),
       GOTRUE_EXTERNAL_PHONE_ENABLED: literal('false'),
+      ...(mail === undefined ? {} : createSupabaseMailEnvironment(mail)),
     },
     health: { kind: 'http', port: 9999, path: '/health' },
     exposure: 'internal',
     replicas: 1,
-    dependsOn: { 'supabase-db': true },
+    dependsOn: {
+      'supabase-db': true,
+      ...(mail?.transport === 'capture' ? { [SUPABASE_MAIL_WORKLOAD_ID]: true } : {}),
+    },
   };
 }
 

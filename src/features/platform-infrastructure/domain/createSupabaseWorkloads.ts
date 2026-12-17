@@ -1,5 +1,6 @@
 import type {
   InfraExecutionContext,
+  InfraMailSpec,
   InfraWorkloadScalarValue,
   InfraWorkloadSpec,
   InfraWorkloadValue,
@@ -24,12 +25,14 @@ import { createSupabaseDatabaseBackupWorkload } from './createSupabaseDatabaseBa
 import { createSupabaseDatabaseDataRestoreWorkload } from './createSupabaseDatabaseDataRestoreWorkload.js';
 import { createSupabaseDatabasePersistence } from './createSupabaseDatabasePersistence.js';
 import { createSupabaseDatabaseRestore } from './createSupabaseDatabaseRestore.js';
+import { createSupabaseMailWorkload } from './createSupabaseMailWorkload.js';
 import { createSupabaseOperationalWorkloads } from './createSupabaseOperationalWorkloads.js';
 import { createSupabaseStorageWorkload } from './createSupabaseStorageWorkload.js';
 
 /*** Project the selected Supabase platform into one ordered runtime-neutral workload graph. */
 export function createSupabaseWorkloads(
   context: InfraExecutionContext,
+  mail?: InfraMailSpec,
 ): readonly InfraWorkloadSpec[] {
   const baseUrl = context.desired.networking?.publicBaseUrl ?? '';
   const [imgproxy, meta, studio] = createSupabaseOperationalWorkloads(context, baseUrl);
@@ -38,7 +41,8 @@ export function createSupabaseWorkloads(
   const backup = createSupabaseDatabaseBackupWorkload(context);
   return [
     createDatabaseWorkload(context),
-    createSupabaseAuthWorkload(context, baseUrl),
+    createSupabaseAuthWorkload(context, baseUrl, mail),
+    ...(mail?.transport === 'capture' ? [createSupabaseMailWorkload()] : []),
     createRestWorkload(),
     createRealtimeWorkload(),
     ...(ownsObjectStorage ? [imgproxy, createSupabaseStorageWorkload(context, baseUrl)] : []),

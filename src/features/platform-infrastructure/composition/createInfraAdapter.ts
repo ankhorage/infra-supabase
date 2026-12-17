@@ -11,6 +11,7 @@ import { reconcileSupabaseAsync } from '../application/use-cases/reconcileSupaba
 import { validateSupabaseAsync } from '../application/use-cases/validateSupabaseAsync.js';
 import { createSupabaseWorkloads } from '../domain/createSupabaseWorkloads.js';
 import { resolveSupabaseDesiredState } from '../domain/resolveSupabaseDesiredState.js';
+import { resolveSupabaseMailTransport } from '../domain/resolveSupabaseMailTransport.js';
 
 /***
  * Create the canonical runtime-neutral Supabase platform adapter.
@@ -29,11 +30,14 @@ export function createInfraAdapter(options: SupabaseAdapterOptions = {}): InfraS
     prepareAsync: (context) => prepareSupabaseBootstrapCredentialsAsync(context),
     desiredWorkloadsAsync: (context) => {
       const desired = resolveSupabaseDesiredState(context);
-      return Promise.resolve(
-        desired.ok
-          ? { ok: true, value: createSupabaseWorkloads(context), diagnostics: [] }
-          : desired,
-      );
+      if (!desired.ok) return Promise.resolve(desired);
+      const mail = resolveSupabaseMailTransport(context);
+      if (!mail.ok) return Promise.resolve(mail);
+      return Promise.resolve({
+        ok: true,
+        value: createSupabaseWorkloads(context, mail.value),
+        diagnostics: [],
+      });
     },
     reconcileAsync: (context, runtimeOutputs) =>
       reconcileSupabaseAsync(controlPlane, context, runtimeOutputs),
