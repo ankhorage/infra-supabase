@@ -60,15 +60,16 @@ function generateSupabaseBootstrapCredentials(): SupabaseBootstrapCredentials {
 function prepareSupabaseBootstrapCredentials(
   values: Readonly<Record<string, string>>,
 ): InfraResult<SupabaseBootstrapCredentials> {
-  const { jwtSecret } = values;
-  if (jwtSecret === undefined || jwtSecret.length < 32) {
-    return validateSupabaseBootstrapCredentials(values);
-  }
+  const existing = validateSupabaseBootstrapCredentials(values);
+  if (!existing.ok) return existing;
   const postgrestJwtVerificationKeys = createPostgrestJwtVerificationKeys(
-    jwtSecret,
-    values.operationJwtVerifierJwk,
+    existing.value.jwtSecret,
+    existing.value.operationJwtVerifierJwk,
   );
-  return validateSupabaseBootstrapCredentials({ ...values, postgrestJwtVerificationKeys });
+  return validateSupabaseBootstrapCredentials(
+    { ...existing.value, postgrestJwtVerificationKeys },
+    true,
+  );
 }
 
 /*** Create PostgREST's JWK set without placing signing authority in the provider. */
@@ -85,19 +86,18 @@ function createPostgrestJwtVerificationKeys(
   });
 }
 
-/*** Parse an optional trusted public JWK only while deriving the provider-owned verifier set. */
+/*** Parse the JWK that the validated bootstrap bundle permits preparation to embed. */
 function parseOperationJwtVerifierJwk(
   value: string | undefined,
 ): Readonly<Record<string, unknown>> | undefined {
   if (value === undefined) return undefined;
-  try {
-    const parsed: unknown = JSON.parse(value);
-    return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as Readonly<Record<string, unknown>>)
-      : undefined;
-  } catch {
-    return undefined;
-  }
+  const parsed: unknown = JSON.parse(value);
+  return isRecord(parsed) ? parsed : undefined;
+}
+
+/*** Narrow parsed JSON to an operation-verifier object before it enters the JWK set. */
+function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 /*** Sign one legacy Supabase HS256 API token from the generated JWT secret. */

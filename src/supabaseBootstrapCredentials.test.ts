@@ -1,4 +1,4 @@
-import { createHmac } from 'node:crypto';
+import { createHmac, generateKeyPairSync } from 'node:crypto';
 
 import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import type {
@@ -9,6 +9,7 @@ import type {
 } from '@ankhorage/contracts/infra';
 import { expect, it } from 'bun:test';
 
+import { resolveSupabaseBootstrapCredentialsAsync } from './features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.js';
 import { createInfraAdapter } from './index.js';
 
 const BOOTSTRAP = { source: 'control-plane', name: 'SUPABASE_BOOTSTRAP' } as const;
@@ -105,29 +106,34 @@ it('keeps prepared privileged values out of portable workload specs', async () =
   expect(serialized).toContain('SUPABASE_BOOTSTRAP');
 });
 
-it('prepares an optional public operation verifier without storing signing authority', async () => {
-  const verifier = JSON.stringify({
-    alg: 'ES256',
-    crv: 'P-256',
-    kid: 'operation-signer-2026-12',
-    kty: 'EC',
-    x: '0F-4fYtkS9JLZOXtgLF51s_fZ0r1XIXPWlYo-vK6AX8',
-    y: '5L6tBQqhWt7a9foB7RM0MPDOPEgmYx3_XkxpIKTGOxY',
-  });
+it('derives an additive operation verifier across validate, prepare and resolve without rotating bootstrap credentials', async () => {
+  const verifier = validOperationVerifierJwk();
   const credentials: Record<string, string> = {
     ...validCredentialFixture(),
     operationJwtVerifierJwk: verifier,
   };
-  delete credentials.postgrestJwtVerificationKeys;
   const store = new MemoryCredentialPort(credentials);
   const adapter = createInfraAdapter();
+  const context = createContext('preview', store);
   if (adapter.prepareAsync === undefined) throw new Error('Expected Supabase preparation.');
 
-  expect((await adapter.prepareAsync(createContext('preview', store))).ok).toBe(true);
+  expect((await adapter.validateAsync(context)).ok).toBe(true);
+  expect(store.persistCount).toBe(0);
+  expect((await resolveSupabaseBootstrapCredentialsAsync(context)).ok).toBe(false);
+
+  expect((await adapter.prepareAsync(context)).ok).toBe(true);
+  expect(store.persistCount).toBe(1);
   const prepared = store.read(BOOTSTRAP);
-  expect(prepared?.postgrestJwtVerificationKeys).toContain('operation-signer-2026-12');
-  expect(prepared?.postgrestJwtVerificationKeys).not.toContain('private-signing-material');
+  if (prepared === null) throw new Error('Expected prepared Supabase bootstrap credentials.');
+  expect(prepared.postgrestJwtVerificationKeys).toContain('operation-signer-2026-12');
+  expect(prepared.postgrestJwtVerificationKeys).not.toContain('private-signing-material');
   expect(JSON.stringify(prepared)).not.toContain('private-signing-material');
+  const { postgrestJwtVerificationKeys: _preparedVerifier, ...preserved } = prepared;
+  const { postgrestJwtVerificationKeys: _initialVerifier, ...initial } = credentials;
+  expect(preserved).toEqual(initial);
+  expect((await resolveSupabaseBootstrapCredentialsAsync(context)).ok).toBe(true);
+  expect((await adapter.prepareAsync(context)).ok).toBe(true);
+  expect(store.persistCount).toBe(1);
 });
 
 it('rejects private operation signing material in bootstrap credentials', async () => {
@@ -311,6 +317,16 @@ function validCredentialFixture(): Readonly<Record<string, string>> {
     realtimeDatabaseEncryptionKey: '0123456789abcdef',
     pgMetaCryptoKey: 'fixture-pg-meta-crypto-key-at-least-thirty-two-chars',
   };
+}
+
+/*** Generate one valid public ES256 verifier without introducing signing material into test credentials. */
+function validOperationVerifierJwk(): string {
+  const { publicKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+  return JSON.stringify({
+    ...publicKey.export({ format: 'jwk' }),
+    alg: 'ES256',
+    kid: 'operation-signer-2026-12',
+  });
 }
 
 /*** Create one successful Infra result for the in-memory credential boundary. */

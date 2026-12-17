@@ -1,3 +1,5 @@
+import { createPublicKey } from 'node:crypto';
+
 import type { InfraResult } from '@ankhorage/contracts/infra';
 
 import type { SupabaseBootstrapCredentials } from '../../../types/supabase.js';
@@ -5,6 +7,7 @@ import type { SupabaseBootstrapCredentials } from '../../../types/supabase.js';
 /*** Validate the provider-owned Supabase bootstrap bundle without exposing privileged values. */
 export function validateSupabaseBootstrapCredentials(
   values: Readonly<Record<string, string>>,
+  requirePreparedVerifier = false,
 ): InfraResult<SupabaseBootstrapCredentials> {
   const credentials = readCredentials(values);
   if (!credentials.ok) return credentials;
@@ -21,6 +24,7 @@ export function validateSupabaseBootstrapCredentials(
       credentials.value.postgrestJwtVerificationKeys,
       credentials.value.jwtSecret,
       credentials.value.operationJwtVerifierJwk,
+      requirePreparedVerifier,
     )
   ) {
     return invalidCredential('postgrestJwtVerificationKeys');
@@ -78,6 +82,7 @@ function isPostgrestJwkSet(
   value: string,
   jwtSecret: string,
   operationJwtVerifierJwk: string | undefined,
+  requirePreparedVerifier: boolean,
 ): boolean {
   try {
     const parsed: unknown = JSON.parse(value);
@@ -90,9 +95,8 @@ function isPostgrestJwkSet(
     if (!isRecord(legacyKey) || legacyKey.kty !== 'oct' || legacyKey.alg !== 'HS256') return false;
     if (legacyKey.k !== Buffer.from(jwtSecret, 'utf8').toString('base64url')) return false;
     if (operationJwtVerifierJwk === undefined) return operationKey === undefined;
-    return (
-      operationKey !== undefined && isExpectedOperationKey(operationKey, operationJwtVerifierJwk)
-    );
+    if (operationKey === undefined) return !requirePreparedVerifier;
+    return isExpectedOperationKey(operationKey, operationJwtVerifierJwk);
   } catch {
     return false;
   }
@@ -121,13 +125,87 @@ function isPublicOperationJwk(value: string | undefined): boolean {
   try {
     const parsed: unknown = JSON.parse(value);
     if (!isRecord(parsed)) return false;
-    if (parsed.kty !== 'EC' && parsed.kty !== 'OKP' && parsed.kty !== 'RSA') return false;
     if (typeof parsed.kid !== 'string' || parsed.kid.length === 0) return false;
-    if (typeof parsed.alg !== 'string' || parsed.alg.length === 0) return false;
-    return !['d', 'k', 'p', 'q', 'dp', 'dq', 'qi', 'oth'].some((key) => key in parsed);
+    if (parsed.use !== undefined && parsed.use !== 'sig') return false;
+    if (!isVerificationKeyUsage(parsed.key_ops)) return false;
+    if (['d', 'k', 'p', 'q', 'dp', 'dq', 'qi', 'oth'].some((key) => key in parsed)) {
+      return false;
+    }
+    return isSupportedPublicOperationJwk(parsed);
   } catch {
     return false;
   }
+}
+
+/*** Require optional JWK key operations to be limited to public verification. */
+function isVerificationKeyUsage(value: unknown): boolean {
+  return (
+    value === undefined || (Array.isArray(value) && value.length === 1 && value[0] === 'verify')
+  );
+}
+
+/*** Validate PostgREST-supported asymmetric algorithm and public-key parameter combinations. */
+function isSupportedPublicOperationJwk(value: Readonly<Record<string, unknown>>): boolean {
+  if (value.kty === 'RSA' && isRsaAlgorithm(value.alg)) return isRsaPublicJwk(value);
+  if (value.kty === 'EC' && isEcAlgorithm(value.alg, value.crv)) return isEcPublicJwk(value);
+  if (value.kty === 'OKP' && value.alg === 'EdDSA' && isEdCurve(value.crv)) {
+    return isOkpPublicJwk(value);
+  }
+  return false;
+}
+
+/*** Limit RSA verifier algorithms to PostgREST's supported signature family. */
+function isRsaAlgorithm(value: unknown): value is 'RS256' | 'RS384' | 'RS512' {
+  return value === 'RS256' || value === 'RS384' || value === 'RS512';
+}
+
+/*** Match each ECDSA JWT algorithm to its required named curve. */
+function isEcAlgorithm(value: unknown, curve: unknown): boolean {
+  return (
+    (value === 'ES256' && curve === 'P-256') ||
+    (value === 'ES384' && curve === 'P-384') ||
+    (value === 'ES512' && curve === 'P-521')
+  );
+}
+
+/*** Limit EdDSA verifier curves to the PostgREST-supported public key types. */
+function isEdCurve(value: unknown): value is 'Ed25519' | 'Ed448' {
+  return value === 'Ed25519' || value === 'Ed448';
+}
+
+/*** Validate an RSA public JWK with Node's native key-material parser. */
+function isRsaPublicJwk(value: Readonly<Record<string, unknown>>): boolean {
+  if (!isNonEmptyString(value.n) || !isNonEmptyString(value.e)) return false;
+  return acceptsPublicJwk({ kty: 'RSA', n: value.n, e: value.e });
+}
+
+/*** Validate an ECDSA public JWK with Node's native key-material parser. */
+function isEcPublicJwk(value: Readonly<Record<string, unknown>>): boolean {
+  if (!isNonEmptyString(value.crv) || !isNonEmptyString(value.x) || !isNonEmptyString(value.y)) {
+    return false;
+  }
+  return acceptsPublicJwk({ kty: 'EC', crv: value.crv, x: value.x, y: value.y });
+}
+
+/*** Validate an Edwards-curve public JWK with Node's native key-material parser. */
+function isOkpPublicJwk(value: Readonly<Record<string, unknown>>): boolean {
+  if (!isNonEmptyString(value.crv) || !isNonEmptyString(value.x)) return false;
+  return acceptsPublicJwk({ kty: 'OKP', crv: value.crv, x: value.x });
+}
+
+/*** Reject malformed public JWK encodings before they reach persisted credentials. */
+function acceptsPublicJwk(key: Readonly<Record<string, string>>): boolean {
+  try {
+    createPublicKey({ key, format: 'jwk' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/*** Require present JWK parameter values to be non-empty strings. */
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0;
 }
 
 /*** Narrow unknown JSON values to read-only object records. */
