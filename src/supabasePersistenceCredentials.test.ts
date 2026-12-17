@@ -6,6 +6,11 @@ import { createInfraAdapter } from './index.js';
 const bootstrap = {
   postgresPassword: 'postgres-password',
   jwtSecret: 'j'.repeat(32),
+  postgrestJwtVerificationKeys: JSON.stringify({
+    keys: [
+      { alg: 'HS256', k: Buffer.from('j'.repeat(32), 'utf8').toString('base64url'), kty: 'oct' },
+    ],
+  }),
   anonKey: 'anon-key',
   serviceRoleKey: 'service-role-key',
   realtimeSecretKeyBase: 'r'.repeat(64),

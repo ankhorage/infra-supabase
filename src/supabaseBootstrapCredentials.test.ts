@@ -36,33 +36,7 @@ it('generates one secure local bootstrap bundle and reuses it across repeated pr
   expect(generated).not.toBeNull();
   if (generated === null) return;
 
-  const {
-    postgresPassword,
-    jwtSecret,
-    anonKey,
-    serviceRoleKey,
-    realtimeSecretKeyBase,
-    realtimeDatabaseEncryptionKey,
-    pgMetaCryptoKey,
-  } = generated;
-  if (
-    postgresPassword === undefined ||
-    jwtSecret === undefined ||
-    anonKey === undefined ||
-    serviceRoleKey === undefined ||
-    realtimeSecretKeyBase === undefined ||
-    realtimeDatabaseEncryptionKey === undefined ||
-    pgMetaCryptoKey === undefined
-  ) {
-    throw new Error('Expected a complete generated Supabase bootstrap credential bundle.');
-  }
-  expect(postgresPassword.length).toBeGreaterThanOrEqual(32);
-  expect(jwtSecret.length).toBeGreaterThanOrEqual(32);
-  expect(realtimeSecretKeyBase.length).toBeGreaterThanOrEqual(64);
-  expect(realtimeDatabaseEncryptionKey).toHaveLength(16);
-  expect(pgMetaCryptoKey.length).toBeGreaterThanOrEqual(32);
-  verifyJwt(anonKey, jwtSecret, 'anon');
-  verifyJwt(serviceRoleKey, jwtSecret, 'service_role');
+  expectGeneratedCredentials(generated);
 
   const second = await adapter.prepareAsync(context);
   expect(second.ok).toBe(true);
@@ -131,6 +105,52 @@ it('keeps prepared privileged values out of portable workload specs', async () =
   expect(serialized).toContain('SUPABASE_BOOTSTRAP');
 });
 
+it('prepares an optional public operation verifier without storing signing authority', async () => {
+  const verifier = JSON.stringify({
+    alg: 'ES256',
+    crv: 'P-256',
+    kid: 'operation-signer-2026-12',
+    kty: 'EC',
+    x: '0F-4fYtkS9JLZOXtgLF51s_fZ0r1XIXPWlYo-vK6AX8',
+    y: '5L6tBQqhWt7a9foB7RM0MPDOPEgmYx3_XkxpIKTGOxY',
+  });
+  const credentials: Record<string, string> = {
+    ...validCredentialFixture(),
+    operationJwtVerifierJwk: verifier,
+  };
+  delete credentials.postgrestJwtVerificationKeys;
+  const store = new MemoryCredentialPort(credentials);
+  const adapter = createInfraAdapter();
+  if (adapter.prepareAsync === undefined) throw new Error('Expected Supabase preparation.');
+
+  expect((await adapter.prepareAsync(createContext('preview', store))).ok).toBe(true);
+  const prepared = store.read(BOOTSTRAP);
+  expect(prepared?.postgrestJwtVerificationKeys).toContain('operation-signer-2026-12');
+  expect(prepared?.postgrestJwtVerificationKeys).not.toContain('private-signing-material');
+  expect(JSON.stringify(prepared)).not.toContain('private-signing-material');
+});
+
+it('rejects private operation signing material in bootstrap credentials', async () => {
+  const store = new MemoryCredentialPort({
+    ...validCredentialFixture(),
+    operationJwtVerifierJwk: JSON.stringify({
+      alg: 'ES256',
+      crv: 'P-256',
+      d: 'private-signing-material',
+      kid: 'operation-signer-2026-12',
+      kty: 'EC',
+      x: '0F-4fYtkS9JLZOXtgLF51s_fZ0r1XIXPWlYo-vK6AX8',
+      y: '5L6tBQqhWt7a9foB7RM0MPDOPEgmYx3_XkxpIKTGOxY',
+    }),
+  });
+  const adapter = createInfraAdapter();
+
+  expect((await adapter.validateAsync(createContext('preview', store))).ok).toBe(false);
+  if (adapter.prepareAsync === undefined) throw new Error('Expected Supabase preparation.');
+  expect((await adapter.prepareAsync(createContext('preview', store))).ok).toBe(false);
+  expect(store.persistCount).toBe(0);
+});
+
 class MemoryCredentialPort implements InfraCredentialPort {
   private values: Readonly<Record<string, string>> | null;
   persistCount = 0;
@@ -193,6 +213,42 @@ class MemoryCredentialPort implements InfraCredentialPort {
   }
 }
 
+/*** Assert the complete generated bootstrap bundle and its legacy authentication verifier. */
+function expectGeneratedCredentials(generated: Readonly<Record<string, string>>): void {
+  const {
+    postgresPassword,
+    jwtSecret,
+    postgrestJwtVerificationKeys,
+    anonKey,
+    serviceRoleKey,
+    realtimeSecretKeyBase,
+    realtimeDatabaseEncryptionKey,
+    pgMetaCryptoKey,
+  } = generated;
+  if (
+    postgresPassword === undefined ||
+    jwtSecret === undefined ||
+    postgrestJwtVerificationKeys === undefined ||
+    anonKey === undefined ||
+    serviceRoleKey === undefined ||
+    realtimeSecretKeyBase === undefined ||
+    realtimeDatabaseEncryptionKey === undefined ||
+    pgMetaCryptoKey === undefined
+  ) {
+    throw new Error('Expected a complete generated Supabase bootstrap credential bundle.');
+  }
+  expect(postgresPassword.length).toBeGreaterThanOrEqual(32);
+  expect(jwtSecret.length).toBeGreaterThanOrEqual(32);
+  expect(JSON.parse(postgrestJwtVerificationKeys)).toEqual({
+    keys: [{ alg: 'HS256', k: Buffer.from(jwtSecret, 'utf8').toString('base64url'), kty: 'oct' }],
+  });
+  expect(realtimeSecretKeyBase.length).toBeGreaterThanOrEqual(64);
+  expect(realtimeDatabaseEncryptionKey).toHaveLength(16);
+  expect(pgMetaCryptoKey.length).toBeGreaterThanOrEqual(32);
+  verifyJwt(anonKey, jwtSecret, 'anon');
+  verifyJwt(serviceRoleKey, jwtSecret, 'service_role');
+}
+
 /*** Create one runtime-neutral Supabase execution context for bootstrap policy tests. */
 function createContext(
   environment: AppEnvironmentId,
@@ -238,6 +294,17 @@ function validCredentialFixture(): Readonly<Record<string, string>> {
   return {
     postgresPassword: 'fixture-postgres-password',
     jwtSecret: 'fixture-jwt-secret-that-is-at-least-thirty-two-chars',
+    postgrestJwtVerificationKeys: JSON.stringify({
+      keys: [
+        {
+          alg: 'HS256',
+          k: Buffer.from('fixture-jwt-secret-that-is-at-least-thirty-two-chars', 'utf8').toString(
+            'base64url',
+          ),
+          kty: 'oct',
+        },
+      ],
+    }),
     anonKey: 'fixture-anon-key',
     serviceRoleKey: 'fixture-service-role-key',
     realtimeSecretKeyBase: 'r'.repeat(64),

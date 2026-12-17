@@ -21,6 +21,23 @@ it('projects canonical sign-up policy into GoTrue email confirmation behavior', 
   }
 });
 
+it('uses the execution-only PostgREST verifier set while retaining GoTrue authentication', () => {
+  const workloads = createSupabaseWorkloads(createContext());
+  const auth = workloads.find(({ id }) => id === 'supabase-auth');
+  const rest = workloads.find(({ id }) => id === 'supabase-rest');
+
+  expect(auth?.environment?.GOTRUE_JWT_SECRET).toEqual({
+    kind: 'credential',
+    reference: { name: 'SUPABASE_BOOTSTRAP', source: 'control-plane' },
+    key: 'jwtSecret',
+  });
+  expect(rest?.environment?.PGRST_JWT_SECRET).toEqual({
+    kind: 'credential',
+    reference: { name: 'SUPABASE_BOOTSTRAP', source: 'control-plane' },
+    key: 'postgrestJwtVerificationKeys',
+  });
+});
+
 /*** Create one workload-generation context with an explicit or omitted sign-up policy. */
 function createContext(signUpPolicy?: 'autoSignIn' | 'requireVerification'): InfraExecutionContext {
   return {

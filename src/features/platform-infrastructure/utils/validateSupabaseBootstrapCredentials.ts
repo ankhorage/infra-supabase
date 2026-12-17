@@ -16,6 +16,18 @@ export function validateSupabaseBootstrapCredentials(
     return exactLengthCredential('realtimeDatabaseEncryptionKey', 16);
   }
   if (credentials.value.pgMetaCryptoKey.length < 32) return weakCredential('pgMetaCryptoKey', 32);
+  if (
+    !isPostgrestJwkSet(
+      credentials.value.postgrestJwtVerificationKeys,
+      credentials.value.jwtSecret,
+      credentials.value.operationJwtVerifierJwk,
+    )
+  ) {
+    return invalidCredential('postgrestJwtVerificationKeys');
+  }
+  if (!isPublicOperationJwk(credentials.value.operationJwtVerifierJwk)) {
+    return invalidCredential('operationJwtVerifierJwk');
+  }
   return credentials;
 }
 
@@ -26,14 +38,17 @@ function readCredentials(
   const {
     postgresPassword,
     jwtSecret,
+    postgrestJwtVerificationKeys,
     anonKey,
     serviceRoleKey,
     realtimeSecretKeyBase,
     realtimeDatabaseEncryptionKey,
     pgMetaCryptoKey,
+    operationJwtVerifierJwk,
   } = values;
   if (!postgresPassword) return missingCredential('postgresPassword');
   if (!jwtSecret) return missingCredential('jwtSecret');
+  if (!postgrestJwtVerificationKeys) return missingCredential('postgrestJwtVerificationKeys');
   if (!anonKey) return missingCredential('anonKey');
   if (!serviceRoleKey) return missingCredential('serviceRoleKey');
   if (!realtimeSecretKeyBase) return missingCredential('realtimeSecretKeyBase');
@@ -46,14 +61,78 @@ function readCredentials(
     value: {
       postgresPassword,
       jwtSecret,
+      postgrestJwtVerificationKeys,
       anonKey,
       serviceRoleKey,
       realtimeSecretKeyBase,
       realtimeDatabaseEncryptionKey,
       pgMetaCryptoKey,
+      ...(operationJwtVerifierJwk === undefined ? {} : { operationJwtVerifierJwk }),
     },
     diagnostics: [],
   };
+}
+
+/*** Verify that PostgREST retains the exact internal HMAC verifier while accepting only a public optional signer key. */
+function isPostgrestJwkSet(
+  value: string,
+  jwtSecret: string,
+  operationJwtVerifierJwk: string | undefined,
+): boolean {
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+    const { keys } = parsed as Readonly<Record<string, unknown>>;
+    if (!Array.isArray(keys) || keys.length < 1 || keys.length > 2 || !keys.every(isRecord)) {
+      return false;
+    }
+    const [legacyKey, operationKey] = keys;
+    if (!isRecord(legacyKey) || legacyKey.kty !== 'oct' || legacyKey.alg !== 'HS256') return false;
+    if (legacyKey.k !== Buffer.from(jwtSecret, 'utf8').toString('base64url')) return false;
+    if (operationJwtVerifierJwk === undefined) return operationKey === undefined;
+    return (
+      operationKey !== undefined && isExpectedOperationKey(operationKey, operationJwtVerifierJwk)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/*** Match the configured public verifier with the JWK embedded in PostgREST's verifier set. */
+function isExpectedOperationKey(
+  operationKey: Readonly<Record<string, unknown>>,
+  operationJwtVerifierJwk: string,
+): boolean {
+  try {
+    const configured: unknown = JSON.parse(operationJwtVerifierJwk);
+    return (
+      isRecord(configured) &&
+      isPublicOperationJwk(JSON.stringify(operationKey)) &&
+      JSON.stringify(operationKey) === JSON.stringify(configured)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/*** Accept one asymmetric public JWK and reject private or symmetric operation signing material. */
+function isPublicOperationJwk(value: string | undefined): boolean {
+  if (value === undefined) return true;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!isRecord(parsed)) return false;
+    if (parsed.kty !== 'EC' && parsed.kty !== 'OKP' && parsed.kty !== 'RSA') return false;
+    if (typeof parsed.kid !== 'string' || parsed.kid.length === 0) return false;
+    if (typeof parsed.alg !== 'string' || parsed.alg.length === 0) return false;
+    return !['d', 'k', 'p', 'q', 'dp', 'dq', 'qi', 'oth'].some((key) => key in parsed);
+  } catch {
+    return false;
+  }
+}
+
+/*** Narrow unknown JSON values to read-only object records. */
+function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 /*** Report one missing credential field without exposing any credential values. */
@@ -77,6 +156,14 @@ function exactLengthCredential(key: string, length: number): InfraResult<never> 
   return failure(
     'supabase-credential-invalid',
     `Supabase bootstrap credential field ${key} must contain exactly ${length} characters.`,
+  );
+}
+
+/*** Report a malformed verifier credential without including sensitive verifier material. */
+function invalidCredential(key: string): InfraResult<never> {
+  return failure(
+    'supabase-credential-invalid',
+    `Supabase bootstrap credential field ${key} is invalid.`,
   );
 }
 

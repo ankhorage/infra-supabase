@@ -16,8 +16,16 @@ export async function prepareSupabaseBootstrapCredentialsAsync(
   const found = await context.credentials.findAsync(SUPABASE_BOOTSTRAP_CREDENTIAL);
   if (!found.ok) return found;
   if (found.value !== null) {
-    const validated = validateSupabaseBootstrapCredentials(found.value);
-    return validated.ok ? success() : validated;
+    const prepared = prepareSupabaseBootstrapCredentials(found.value);
+    if (!prepared.ok) return prepared;
+    if (prepared.value.postgrestJwtVerificationKeys === found.value.postgrestJwtVerificationKeys) {
+      return success();
+    }
+    const persisted = await context.credentials.persistAsync(SUPABASE_BOOTSTRAP_CREDENTIAL, {
+      ...found.value,
+      ...prepared.value,
+    });
+    return persisted.ok ? success() : persisted;
   }
   if (context.environment !== 'local') {
     const required = await resolveSupabaseBootstrapCredentialsAsync(context);
@@ -39,12 +47,57 @@ function generateSupabaseBootstrapCredentials(): SupabaseBootstrapCredentials {
   return {
     postgresPassword: randomBytes(24).toString('hex'),
     jwtSecret,
+    postgrestJwtVerificationKeys: createPostgrestJwtVerificationKeys(jwtSecret),
     anonKey: signSupabaseJwt(jwtSecret, 'anon', issuedAt),
     serviceRoleKey: signSupabaseJwt(jwtSecret, 'service_role', issuedAt),
     realtimeSecretKeyBase: randomBytes(48).toString('base64'),
     realtimeDatabaseEncryptionKey: randomBytes(8).toString('hex'),
     pgMetaCryptoKey: randomBytes(24).toString('base64'),
   };
+}
+
+/*** Derive PostgREST's complete verifier set from the provider JWT secret and an optional public signer key. */
+function prepareSupabaseBootstrapCredentials(
+  values: Readonly<Record<string, string>>,
+): InfraResult<SupabaseBootstrapCredentials> {
+  const { jwtSecret } = values;
+  if (jwtSecret === undefined || jwtSecret.length < 32) {
+    return validateSupabaseBootstrapCredentials(values);
+  }
+  const postgrestJwtVerificationKeys = createPostgrestJwtVerificationKeys(
+    jwtSecret,
+    values.operationJwtVerifierJwk,
+  );
+  return validateSupabaseBootstrapCredentials({ ...values, postgrestJwtVerificationKeys });
+}
+
+/*** Create PostgREST's JWK set without placing signing authority in the provider. */
+function createPostgrestJwtVerificationKeys(
+  jwtSecret: string,
+  operationJwtVerifierJwk?: string,
+): string {
+  const operationKey = parseOperationJwtVerifierJwk(operationJwtVerifierJwk);
+  return JSON.stringify({
+    keys: [
+      { alg: 'HS256', k: Buffer.from(jwtSecret, 'utf8').toString('base64url'), kty: 'oct' },
+      ...(operationKey === undefined ? [] : [operationKey]),
+    ],
+  });
+}
+
+/*** Parse an optional trusted public JWK only while deriving the provider-owned verifier set. */
+function parseOperationJwtVerifierJwk(
+  value: string | undefined,
+): Readonly<Record<string, unknown>> | undefined {
+  if (value === undefined) return undefined;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Readonly<Record<string, unknown>>)
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /*** Sign one legacy Supabase HS256 API token from the generated JWT secret. */

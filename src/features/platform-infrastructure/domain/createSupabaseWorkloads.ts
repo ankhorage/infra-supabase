@@ -139,7 +139,7 @@ function createRestWorkload(): InfraWorkloadSpec {
       PGRST_DB_ANON_ROLE: literal('anon'),
       PGRST_ADMIN_SERVER_PORT: literal('3001'),
       PGRST_ADMIN_SERVER_HOST: literal('localhost'),
-      PGRST_JWT_SECRET: credential('jwtSecret'),
+      PGRST_JWT_SECRET: credential('postgrestJwtVerificationKeys'),
       PGRST_DB_USE_LEGACY_GUCS: literal('false'),
       PGRST_APP_SETTINGS_JWT_SECRET: credential('jwtSecret'),
       PGRST_APP_SETTINGS_JWT_EXP: literal('3600'),
