@@ -6,6 +6,7 @@ import type {
 } from '@ankhorage/contracts/infra';
 import { SUPABASE_VAULT_MIGRATION_SQL } from '@ankhorage/secrets-supabase-vault/migrations';
 
+import type { SupabaseMailTransport } from '../../../types/supabase.js';
 import {
   SUPABASE_DATABASE_JWT_SQL,
   SUPABASE_DATABASE_REALTIME_SQL,
@@ -24,12 +25,14 @@ import { createSupabaseDatabaseBackupWorkload } from './createSupabaseDatabaseBa
 import { createSupabaseDatabaseDataRestoreWorkload } from './createSupabaseDatabaseDataRestoreWorkload.js';
 import { createSupabaseDatabasePersistence } from './createSupabaseDatabasePersistence.js';
 import { createSupabaseDatabaseRestore } from './createSupabaseDatabaseRestore.js';
+import { createSupabaseMailWorkload } from './createSupabaseMailWorkload.js';
 import { createSupabaseOperationalWorkloads } from './createSupabaseOperationalWorkloads.js';
 import { createSupabaseStorageWorkload } from './createSupabaseStorageWorkload.js';
 
 /*** Project the selected Supabase platform into one ordered runtime-neutral workload graph. */
 export function createSupabaseWorkloads(
   context: InfraExecutionContext,
+  mail?: SupabaseMailTransport,
 ): readonly InfraWorkloadSpec[] {
   const baseUrl = context.desired.networking?.publicBaseUrl ?? '';
   const [imgproxy, meta, studio] = createSupabaseOperationalWorkloads(context, baseUrl);
@@ -38,7 +41,8 @@ export function createSupabaseWorkloads(
   const backup = createSupabaseDatabaseBackupWorkload(context);
   return [
     createDatabaseWorkload(context),
-    createSupabaseAuthWorkload(context, baseUrl),
+    createSupabaseAuthWorkload(context, baseUrl, mail),
+    ...(mail?.kind === 'capture' ? [createSupabaseMailWorkload()] : []),
     createRestWorkload(),
     createRealtimeWorkload(),
     ...(ownsObjectStorage ? [imgproxy, createSupabaseStorageWorkload(context, baseUrl)] : []),

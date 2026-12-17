@@ -13,7 +13,12 @@ export const SUPABASE_IMAGES = {
   meta: 'supabase/postgres-meta:v0.99.0',
   gateway: 'envoyproxy/envoy:v1.39.1',
   studio: 'supabase/studio:2026.09.07-sha-7996410',
+  mailCapture: 'axllent/mailpit:v1.27.0',
 } as const;
+
+export const SUPABASE_MAIL_WORKLOAD_ID = 'supabase-mail';
+
+export const SUPABASE_MAIL_CAPTURE_PORTS = { smtp: 1025, http: 8025 } as const;
 
 const SUPABASE_ENVOY_CONFIG_BEFORE_STORAGE_ROUTE = `static_resources:
   listeners:
