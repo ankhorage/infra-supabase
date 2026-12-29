@@ -7,7 +7,11 @@ import { validateSupabaseBootstrapCredentials } from '../../utils/validateSupaba
 /*** Resolve and validate the execution-only Supabase bootstrap credential bundle. */
 export async function resolveSupabaseBootstrapCredentialsAsync(
   context: InfraExecutionContext,
-): Promise<InfraResult<SupabaseBootstrapCredentials>> {
+): Promise<InfraResult<Omit<SupabaseBootstrapCredentials, 'postgrestJwtVerificationKeys'>>> {
   const resolved = await context.credentials.resolveAsync(SUPABASE_BOOTSTRAP_CREDENTIAL);
-  return resolved.ok ? validateSupabaseBootstrapCredentials(resolved.value, true) : resolved;
+  if (!resolved.ok) return resolved;
+  // Only an operation verifier makes PostgREST depend on the derived verifier set.
+  return resolved.value.operationJwtVerifierJwk === undefined
+    ? validateSupabaseBootstrapCredentials(resolved.value)
+    : validateSupabaseBootstrapCredentials(resolved.value, true);
 }

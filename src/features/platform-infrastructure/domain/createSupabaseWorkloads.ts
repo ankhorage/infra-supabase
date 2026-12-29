@@ -29,10 +29,14 @@ import { createSupabaseMailWorkload } from './createSupabaseMailWorkload.js';
 import { createSupabaseOperationalWorkloads } from './createSupabaseOperationalWorkloads.js';
 import { createSupabaseStorageWorkload } from './createSupabaseStorageWorkload.js';
 
+/** PostgREST accepts either the derived verifier set or the plain HMAC secret. */
+type RestJwtCredentialKey = 'jwtSecret' | 'postgrestJwtVerificationKeys';
+
 /*** Project the selected Supabase platform into one ordered runtime-neutral workload graph. */
 export function createSupabaseWorkloads(
   context: InfraExecutionContext,
   mail?: InfraMailSpec,
+  restJwtCredentialKey: RestJwtCredentialKey = 'postgrestJwtVerificationKeys',
 ): readonly InfraWorkloadSpec[] {
   const baseUrl = context.desired.networking?.publicBaseUrl ?? '';
   const [imgproxy, meta, studio] = createSupabaseOperationalWorkloads(context, baseUrl);
@@ -43,7 +47,7 @@ export function createSupabaseWorkloads(
     createDatabaseWorkload(context),
     createSupabaseAuthWorkload(context, baseUrl, mail),
     ...(mail?.transport === 'capture' ? [createSupabaseMailWorkload()] : []),
-    createRestWorkload(),
+    createRestWorkload(restJwtCredentialKey),
     createRealtimeWorkload(),
     ...(ownsObjectStorage ? [imgproxy, createSupabaseStorageWorkload(context, baseUrl)] : []),
     ...(dataRestore === undefined ? [] : [dataRestore]),
@@ -129,7 +133,7 @@ function createDatabaseHealth(restoreEnabled: boolean): NonNullable<InfraWorkloa
 }
 
 /*** Create the PostgREST Data API workload. */
-function createRestWorkload(): InfraWorkloadSpec {
+function createRestWorkload(jwtCredentialKey: RestJwtCredentialKey): InfraWorkloadSpec {
   return {
     id: 'supabase-rest',
     artifact: { kind: 'image', image: SUPABASE_IMAGES.rest },
@@ -143,7 +147,7 @@ function createRestWorkload(): InfraWorkloadSpec {
       PGRST_DB_ANON_ROLE: literal('anon'),
       PGRST_ADMIN_SERVER_PORT: literal('3001'),
       PGRST_ADMIN_SERVER_HOST: literal('localhost'),
-      PGRST_JWT_SECRET: credential('postgrestJwtVerificationKeys'),
+      PGRST_JWT_SECRET: credential(jwtCredentialKey),
       PGRST_DB_USE_LEGACY_GUCS: literal('false'),
       PGRST_APP_SETTINGS_JWT_SECRET: credential('jwtSecret'),
       PGRST_APP_SETTINGS_JWT_EXP: literal('3600'),

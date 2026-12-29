@@ -9,13 +9,20 @@ import { resolveSupabaseBootstrapCredentialsAsync } from './resolveSupabaseBoots
 
 const SUPABASE_JWT_LIFETIME_SECONDS = 5 * 365 * 24 * 60 * 60;
 
-/*** Provision one missing local bootstrap bundle while reusing every valid existing credential. */
+/***
+ * Provision one missing local bootstrap bundle while reusing every valid existing credential. An
+ * existing bundle is written back only when a configured operation verifier is not yet part of its
+ * PostgREST verifier set.
+ */
 export async function prepareSupabaseBootstrapCredentialsAsync(
   context: InfraExecutionContext,
 ): Promise<InfraResult<null>> {
   const found = await context.credentials.findAsync(SUPABASE_BOOTSTRAP_CREDENTIAL);
   if (!found.ok) return found;
   if (found.value !== null) {
+    const existing = validateSupabaseBootstrapCredentials(found.value);
+    if (!existing.ok) return existing;
+    if (existing.value.operationJwtVerifierJwk === undefined) return success();
     const prepared = prepareSupabaseBootstrapCredentials(found.value);
     if (!prepared.ok) return prepared;
     if (prepared.value.postgrestJwtVerificationKeys === found.value.postgrestJwtVerificationKeys) {
