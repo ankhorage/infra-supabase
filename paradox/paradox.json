@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.7.0",
+      "value": "v0.7.1",
       "color": "cb3837"
     },
     {
@@ -171,6 +171,16 @@
       ]
     },
     {
+      "path": "src/features/platform-infrastructure/application/use-cases/resolveSupabaseRestJwtCredentialKeyAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/platform-infrastructure/constants/supabase.ts"
+      ],
+      "exports": [
+        "resolveSupabaseRestJwtCredentialKeyAsync"
+      ]
+    },
+    {
       "path": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -204,6 +214,7 @@
         "src/features/platform-infrastructure/application/use-cases/planSupabase.ts",
         "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
         "src/features/platform-infrastructure/application/use-cases/reconcileSupabaseAsync.ts",
+        "src/features/platform-infrastructure/application/use-cases/resolveSupabaseRestJwtCredentialKeyAsync.ts",
         "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts",
         "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
         "src/features/platform-infrastructure/domain/resolveSupabaseDesiredState.ts",
@@ -617,7 +628,7 @@
       "modulePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -927,10 +938,10 @@
     },
     {
       "name": "prepareSupabaseBootstrapCredentialsAsync",
-      "description": "Provision one missing local bootstrap bundle while reusing every valid existing credential.",
+      "description": "Provision one missing local bootstrap bundle while reusing every valid existing credential. An\nexisting bundle is written back only when a configured operation verifier is not yet part of its\nPostgREST verifier set.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 13,
+        "line": 17,
         "column": 1
       }
     },
@@ -939,7 +950,7 @@
       "description": "Generate one cryptographically random provider-owned Supabase bootstrap bundle.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 44,
+        "line": 51,
         "column": 1
       }
     },
@@ -948,7 +959,7 @@
       "description": "Derive PostgREST's complete verifier set from the provider JWT secret and an optional public signer key.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 60,
+        "line": 67,
         "column": 1
       }
     },
@@ -957,7 +968,7 @@
       "description": "Create PostgREST's JWK set without placing signing authority in the provider.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 76,
+        "line": 83,
         "column": 1
       }
     },
@@ -966,7 +977,7 @@
       "description": "Parse the JWK that the validated bootstrap bundle permits preparation to embed.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 90,
+        "line": 97,
         "column": 1
       }
     },
@@ -975,7 +986,7 @@
       "description": "Narrow parsed JSON to an operation-verifier object before it enters the JWK set.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 99,
+        "line": 106,
         "column": 1
       }
     },
@@ -984,7 +995,7 @@
       "description": "Sign one legacy Supabase HS256 API token from the generated JWT secret.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 104,
+        "line": 111,
         "column": 1
       }
     },
@@ -993,7 +1004,7 @@
       "description": "Serialize one JWT object using unpadded base64url encoding.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 118,
+        "line": 125,
         "column": 1
       }
     },
@@ -1002,7 +1013,7 @@
       "description": "Return one successful preparation result without exposing credential values.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts",
-        "line": 123,
+        "line": 130,
         "column": 1
       }
     },
@@ -1030,6 +1041,15 @@
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts",
         "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSupabaseRestJwtCredentialKeyAsync",
+      "description": "Select the bootstrap field PostgREST reads. An existing bundle without a derived verifier set and\nwithout an operation verifier is used through its JWT secret, so it never has to be rewritten.",
+      "sourceLocation": {
+        "filePath": "src/features/platform-infrastructure/application/use-cases/resolveSupabaseRestJwtCredentialKeyAsync.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -1092,7 +1112,7 @@
       "description": "Create the canonical runtime-neutral Supabase platform adapter.\n\nThe provider contributes portable workloads and reconciles Supabase-owned API resources after\nthe selected runtime is ready. Resolved bootstrap secrets never cross the execution boundary.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -1380,7 +1400,7 @@
       "description": "Project the selected Supabase platform into one ordered runtime-neutral workload graph.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 33,
+        "line": 36,
         "column": 1
       }
     },
@@ -1389,7 +1409,7 @@
       "description": "Create persistent Postgres 17 data and custom configuration for safe runtime recreation.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 66,
+        "line": 70,
         "column": 1
       }
     },
@@ -1398,7 +1418,7 @@
       "description": "Compose database bootstrap SQL, including selected provider-owned migrations.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 96,
+        "line": 100,
         "column": 1
       }
     },
@@ -1407,7 +1427,7 @@
       "description": "Keep the database alive while a configured first-boot restore waits for off-host backup data.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 121,
+        "line": 125,
         "column": 1
       }
     },
@@ -1416,7 +1436,7 @@
       "description": "Create the PostgREST Data API workload.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 132,
+        "line": 136,
         "column": 1
       }
     },
@@ -1425,7 +1445,7 @@
       "description": "Create the Realtime workload without runtime-specific networking assumptions.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 159,
+        "line": 163,
         "column": 1
       }
     },
@@ -1434,7 +1454,7 @@
       "description": "Create the current Envoy gateway with portable service-DNS routes.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 203,
+        "line": 207,
         "column": 1
       }
     },
@@ -1443,7 +1463,7 @@
       "description": "Decide whether the selected Supabase database tier requires production persistence policy.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 246,
+        "line": 250,
         "column": 1
       }
     },
@@ -1452,7 +1472,7 @@
       "description": "Resolve an exact plain-HTTP listener only for the local runtime boundary.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 253,
+        "line": 257,
         "column": 1
       }
     },
@@ -1461,7 +1481,7 @@
       "description": "Create one literal workload value.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 268,
+        "line": 272,
         "column": 1
       }
     },
@@ -1470,7 +1490,7 @@
       "description": "Create one execution-only control-plane credential field reference.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 273,
+        "line": 277,
         "column": 1
       }
     },
@@ -1479,7 +1499,7 @@
       "description": "Create one password-bearing Postgres URL materialized only by the selected runtime.",
       "sourceLocation": {
         "filePath": "src/features/platform-infrastructure/domain/createSupabaseWorkloads.ts",
-        "line": 278,
+        "line": 282,
         "column": 1
       }
     },
@@ -1956,7 +1976,7 @@
       "description": "Validate a legacy bundle, prepare its derived verifier set, then require it during resolution.",
       "sourceLocation": {
         "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
-        "line": 40,
+        "line": 48,
         "column": 1
       }
     },
@@ -1965,7 +1985,7 @@
       "description": "Create one preview context for legacy bootstrap credential preparation.",
       "sourceLocation": {
         "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
-        "line": 88,
+        "line": 96,
         "column": 1
       }
     },
@@ -1974,7 +1994,7 @@
       "description": "Provide a persisted 0.6.4 bootstrap bundle that predates PostgREST verifier-set storage.",
       "sourceLocation": {
         "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
-        "line": 107,
+        "line": 115,
         "column": 1
       }
     },
@@ -1983,7 +2003,7 @@
       "description": "Generate one valid public ES256 verifier without introducing signing material into test credentials.",
       "sourceLocation": {
         "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
-        "line": 120,
+        "line": 128,
         "column": 1
       }
     },
@@ -1992,7 +2012,7 @@
       "description": "Create one successful Infra result for the in-memory credential boundary.",
       "sourceLocation": {
         "filePath": "src/supabaseLegacyBootstrapCredentials.test.ts",
-        "line": 130,
+        "line": 138,
         "column": 1
       }
     },
@@ -2530,6 +2550,11 @@
       },
       {
         "fromPath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
+        "toPath": "src/features/platform-infrastructure/application/use-cases/resolveSupabaseRestJwtCredentialKeyAsync.ts",
+        "sourcePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts",
         "toPath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts",
         "sourcePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts"
       },
@@ -2794,6 +2819,11 @@
         "sourcePath": "src/features/platform-infrastructure/application/use-cases/resolveSupabaseBootstrapCredentialsAsync.ts"
       },
       {
+        "fromPath": "src/features/platform-infrastructure/application/use-cases/resolveSupabaseRestJwtCredentialKeyAsync.ts",
+        "toPath": "src/features/platform-infrastructure/constants/supabase.ts",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/resolveSupabaseRestJwtCredentialKeyAsync.ts"
+      },
+      {
         "fromPath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts",
         "toPath": "src/features/platform-infrastructure/constants/supabase.ts",
         "sourcePath": "src/features/platform-infrastructure/application/use-cases/validateSupabaseAsync.ts"
@@ -3049,8 +3079,14 @@
       },
       {
         "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
-        "toSymbol": "prepareLegacyCredentialsAsync",
-        "callExpression": "prepareLegacyCredentialsAsync",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
         "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
       },
       {
@@ -3061,8 +3097,26 @@
       },
       {
         "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "resolveSupabaseBootstrapCredentialsAsync",
+        "callExpression": "resolveSupabaseBootstrapCredentialsAsync",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "read",
+        "callExpression": "store.read",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
         "toSymbol": "verifierJwk",
         "callExpression": "verifierJwk",
+        "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
+      },
+      {
+        "fromSymbol": "src/supabaseLegacyBootstrapCredentials.test.ts",
+        "toSymbol": "prepareLegacyCredentialsAsync",
+        "callExpression": "prepareLegacyCredentialsAsync",
         "sourcePath": "src/supabaseLegacyBootstrapCredentials.test.ts"
       },
       {
@@ -3753,6 +3807,12 @@
         "fromSymbol": "validateAsync",
         "toSymbol": "validateSupabaseAsync",
         "callExpression": "validateSupabaseAsync",
+        "sourcePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "resolveSupabaseRestJwtCredentialKeyAsync",
+        "callExpression": "resolveSupabaseRestJwtCredentialKeyAsync",
         "sourcePath": "src/features/platform-infrastructure/composition/createInfraAdapter.ts"
       },
       {
@@ -4603,14 +4663,20 @@
       },
       {
         "fromSymbol": "prepareSupabaseBootstrapCredentialsAsync",
-        "toSymbol": "prepareSupabaseBootstrapCredentials",
-        "callExpression": "prepareSupabaseBootstrapCredentials",
+        "toSymbol": "validateSupabaseBootstrapCredentials",
+        "callExpression": "validateSupabaseBootstrapCredentials",
         "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
       },
       {
         "fromSymbol": "prepareSupabaseBootstrapCredentialsAsync",
         "toSymbol": "success",
         "callExpression": "success",
+        "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareSupabaseBootstrapCredentialsAsync",
+        "toSymbol": "prepareSupabaseBootstrapCredentials",
+        "callExpression": "prepareSupabaseBootstrapCredentials",
         "sourcePath": "src/features/platform-infrastructure/application/use-cases/prepareSupabaseBootstrapCredentialsAsync.ts"
       },
       {

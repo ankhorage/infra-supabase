@@ -1,5 +1,13 @@
 # @ankhorage/supabase
 
+## 0.7.1
+
+### Patch Changes
+
+- c8cbdc3: Stop writing provided Supabase bootstrap bundles back to the credential store. Without an operation
+  verifier, PostgREST reads the bundle's `jwtSecret`, so no derived verifier set has to be added.
+  Locally generated bundles and operation verifier preparation are unchanged.
+
 ## 0.7.0
 
 ### Minor Changes
