@@ -1,4 +1,4 @@
-import type { InfraServiceAdapter } from '@ankhorage/contracts/infra';
+import type { InfraExecutionContext, InfraServiceAdapter } from '@ankhorage/contracts/infra';
 
 import { infraAdapterDescriptor } from '../../../constants/infra.js';
 import type { SupabaseAdapterOptions } from '../../../types/supabase.js';
@@ -8,6 +8,7 @@ import { getSupabaseStatusAsync } from '../application/use-cases/getSupabaseStat
 import { planSupabase } from '../application/use-cases/planSupabase.js';
 import { prepareSupabaseBootstrapCredentialsAsync } from '../application/use-cases/prepareSupabaseBootstrapCredentialsAsync.js';
 import { reconcileSupabaseAsync } from '../application/use-cases/reconcileSupabaseAsync.js';
+import { resolveSupabaseRestJwtCredentialKeyAsync } from '../application/use-cases/resolveSupabaseRestJwtCredentialKeyAsync.js';
 import { validateSupabaseAsync } from '../application/use-cases/validateSupabaseAsync.js';
 import { createSupabaseWorkloads } from '../domain/createSupabaseWorkloads.js';
 import { resolveSupabaseDesiredState } from '../domain/resolveSupabaseDesiredState.js';
@@ -23,9 +24,21 @@ import { resolveSupabaseMailTransport } from '../domain/resolveSupabaseMailTrans
  */
 export function createInfraAdapter(options: SupabaseAdapterOptions = {}): InfraServiceAdapter {
   const controlPlane = options.controlPlane ?? createFetchSupabaseControlPlane();
+  // Workload projection stays credential-free: it reuses what validation saw for the same context.
+  const restJwtKeys = new WeakMap<
+    InfraExecutionContext,
+    'jwtSecret' | 'postgrestJwtVerificationKeys'
+  >();
   return {
     descriptor: infraAdapterDescriptor,
-    validateAsync: (context) => validateSupabaseAsync(context),
+    validateAsync: async (context) => {
+      const validated = await validateSupabaseAsync(context);
+      if (!validated.ok) return validated;
+      const restKey = await resolveSupabaseRestJwtCredentialKeyAsync(context);
+      if (!restKey.ok) return restKey;
+      restJwtKeys.set(context, restKey.value);
+      return validated;
+    },
     planAsync: (context) => Promise.resolve(planSupabase(context)),
     prepareAsync: (context) => prepareSupabaseBootstrapCredentialsAsync(context),
     desiredWorkloadsAsync: (context) => {
@@ -35,7 +48,7 @@ export function createInfraAdapter(options: SupabaseAdapterOptions = {}): InfraS
       if (!mail.ok) return Promise.resolve(mail);
       return Promise.resolve({
         ok: true,
-        value: createSupabaseWorkloads(context, mail.value),
+        value: createSupabaseWorkloads(context, mail.value, restJwtKeys.get(context)),
         diagnostics: [],
       });
     },

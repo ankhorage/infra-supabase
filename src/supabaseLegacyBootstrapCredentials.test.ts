@@ -13,19 +13,27 @@ import { createInfraAdapter } from './index.js';
 
 const BOOTSTRAP = { source: 'control-plane', name: 'SUPABASE_BOOTSTRAP' } as const;
 
-it('prepares a persisted 0.6.4 bundle without a derived verifier set', async () => {
-  const credentials = legacyCredentialFixture();
-  const prepared = await prepareLegacyCredentialsAsync(credentials);
-  const { postgrestJwtVerificationKeys } = prepared;
-  const { jwtSecret } = credentials;
-  if (postgrestJwtVerificationKeys === undefined || jwtSecret === undefined) {
-    throw new Error('Expected legacy preparation inputs.');
+it('uses a bundle without a derived verifier set as provided and never rewrites it', async () => {
+  for (const environment of ['local', 'preview', 'production'] as const) {
+    const credentials = legacyCredentialFixture();
+    const store = new MemoryCredentialPort(credentials);
+    const adapter = createInfraAdapter();
+    const context = { ...createContext(store), environment };
+    if (adapter.prepareAsync === undefined) throw new Error('Expected Supabase preparation.');
+
+    expect((await adapter.validateAsync(context)).ok).toBe(true);
+    expect((await adapter.prepareAsync(context)).ok).toBe(true);
+    expect((await resolveSupabaseBootstrapCredentialsAsync(context)).ok).toBe(true);
+    const workloads = await adapter.desiredWorkloadsAsync(context);
+    const rest = workloads.ok ? workloads.value.find(({ id }) => id === 'supabase-rest') : null;
+    expect(rest?.environment?.PGRST_JWT_SECRET).toEqual({
+      kind: 'credential',
+      reference: BOOTSTRAP,
+      key: 'jwtSecret',
+    });
+    expect(store.persistCount).toBe(0);
+    expect(store.read(BOOTSTRAP)).toEqual(credentials);
   }
-  expect(JSON.parse(postgrestJwtVerificationKeys)).toEqual({
-    keys: [{ alg: 'HS256', k: Buffer.from(jwtSecret, 'utf8').toString('base64url'), kty: 'oct' }],
-  });
-  const { postgrestJwtVerificationKeys: _derived, ...preserved } = prepared;
-  expect(preserved).toEqual(credentials);
 });
 
 it('prepares a persisted 0.6.4 bundle with an optional public operation verifier', async () => {
